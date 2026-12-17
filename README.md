@@ -1,19 +1,19 @@
 # Goa trip planner
 
-Ek page ki mobile-friendly website: 3 couples ki Goa road trip (25 Dec 2026 – 3 Jan 2027, Indore → Pune → Goa) ke liye stay, cafe, activity, khana aur New Year party chuno, aur group ka total aur har couple ka kharcha ₹1 lakh budget ke saath turant dikhta hai.
+A one-page, mobile-friendly website for a Goa road trip by 3 couples (25 Dec 2026 – 3 Jan 2027, Indore → Pune → Goa). Pick stays, cafes, activities, a food level and a New Year's Eve party, and it shows the group total and the cost per couple against a ₹1 lakh budget right away.
 
-## Kaise chalayein
+## How to run
 
-Sirf `index.html` browser mein kholo. Koi build ya server nahi chahiye (Google Fonts internet se aate hain).
+Open `index.html` in a browser. No build step or server is needed (Google Fonts load from the internet).
 
-## Kya hai andar
+## What's inside
 
-- Plain HTML, CSS aur JavaScript, sab `index.html` mein.
-- Saara data (stays, cafes, parties, daam) script ke `G` array mein hai. Daam badalna ho to wahin badlo.
-- Chune hue options browser ke localStorage mein yaad rehte hain (sirf usi browser mein).
-- "Hisaab copy karo" button poora hisaab text mein copy karta hai.
+- Plain HTML, CSS and JavaScript, all in `index.html`.
+- All the data (stays, cafes, parties, prices) is in the `G` array in the script. Change prices there.
+- Picks are remembered in the browser's localStorage (that browser only).
+- The "Copy the breakdown" button copies the full breakdown as text.
 
-## Daam ke baare mein
+## About the prices
 
-- Stay ke daam 18 Dec 2026 ko Airbnb par 6 logon ke liye dekhe the, live nahi hain. Har stay par Airbnb listing ka link hai.
-- Party ke daam itsgoa (6 Dec 2026), cafe ke District (cost for two), baaki kuch andaze hain. Page par har daam ke saath likha hai ki wo dekha hua hai ya andaza.
+- Stay prices were checked on Airbnb on 18 Dec 2026 for 6 people. They are not live. Each stay links to its Airbnb listing.
+- Party prices are from itsgoa (6 Dec 2026), cafe prices from District (cost for two), and some are estimates. The page marks each price as checked or estimate.

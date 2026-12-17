@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goa trip planner</title>
-<meta name="claude:search" content="A mobile-friendly Goa road trip planner for three couples, in simple English. Pick stays, cafes, activities, food level and a New Year's Eve party, and a live trip pass shows the cost per couple against the budget, with a ring gauge and a money breakdown. Designed like a Goa holiday poster: deep sea green, sunset coral, Fontainhas houses and palm trees, a road-trip route strip and a day-by-day timeline. Works like a trip budget calculator or itinerary cost estimator.">
+<meta name="claude:search" content="A mobile-friendly Goa road trip planner for three couples, in simple English. Stay cards show each listing's own cover photo from Airbnb (a drawn house shows where the photo can't load). Pick stays, cafes, activities, food level and a New Year's Eve party, and a live trip pass shows the cost per couple against the budget, with a ring gauge and a money breakdown. Designed like a Goa holiday poster with upright rounded headings: deep sea green, sunset coral, Fontainhas houses and palm trees, a road-trip route strip and a day-by-day timeline. Works like a trip budget calculator or itinerary cost estimator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fffaf1,#061c1c);--ink:light-dark(#0d2b2a,#eef7f4);--mut:light-dark(#4b605e,#a6c0bc);
@@ -16,10 +16,10 @@
 --sun:#ffb703;--good:light-dark(#0b7a48,#57d595);--bad:light-dark(#c8303a,#ff8a8e);
 --sky1:light-dark(#ff7e5f,#2a1c4f);--sky2:light-dark(#ffc37d,#d65a73);--glow:light-dark(#fff0b8,#ffd3a1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;font-style:normal;font-synthesis:none}
 html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
-h1,h2,h3,.disp{font-family:Shrikhand,"Outfit",cursive;font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3,.disp{font-family:Fredoka,Outfit,system-ui,sans-serif;font-weight:700;font-style:normal;line-height:1.05;margin:0}
 a{color:var(--sea);font-weight:600}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit}
 .ring.over .fl{stroke:#c8303a}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:800}
 .pass .l{font-size:14px;font-weight:600;color:#55605c}
-.pass .v{font-family:Shrikhand,cursive;font-size:clamp(30px,5vw,40px);line-height:1.1}
+.pass .v{font-family:Fredoka,Outfit,sans-serif;font-weight:700;font-size:clamp(30px,5vw,40px);line-height:1.1}
 .pass .st{font-weight:700;font-size:16px}
 .ok{color:#0b7a48}.no{color:#c8303a}
 .three{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px dashed #e5d3b1;padding-top:12px;gap:8px}
@@ -82,12 +82,18 @@ section.grp{padding-top:clamp(28px,4vw,44px)}
 .sw svg{width:26px;height:26px}
 .gh h2{font-size:clamp(24px,3.6vw,32px)}
 .gh .rule{font-size:14px;color:var(--mut);font-weight:600;display:block;font-family:Outfit,sans-serif;margin-top:4px}
-.gsum{font-family:Shrikhand,cursive;font-size:clamp(20px,3vw,26px);color:var(--c);text-align:right;white-space:nowrap}
+.gsum{font-family:Fredoka,Outfit,sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);color:var(--c);text-align:right;white-space:nowrap}
 .intro{color:var(--mut);margin:6px 0 14px;max-width:62em;font-size:15.5px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
 .card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:7px;transition:border-color .15s,transform .15s,box-shadow .15s}
 .card:hover{border-color:var(--c);transform:translateY(-2px);box-shadow:0 10px 26px rgba(8,64,62,.12)}
 .card.on{border-color:var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 13%,var(--card)),var(--card) 70%)}
+.ph{position:relative;margin:-16px -16px 4px;aspect-ratio:16/10;border-radius:18px 18px 0 0;overflow:hidden;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,var(--card)),color-mix(in srgb,var(--c) 10%,var(--card)))}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.04)}
+.phx{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--c);font-size:13.5px;font-weight:600}
+.phx svg{width:34px;height:34px}
+.card.on .ph{box-shadow:inset 0 -4px 0 var(--c)}
 .pick{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
 .pick::after{content:"";position:absolute;inset:0;border-radius:18px}
 .pick:focus-visible::after{outline:3px solid var(--sun);outline-offset:2px}
@@ -97,7 +103,7 @@ section.grp{padding-top:clamp(28px,4vw,44px)}
 .tick svg{width:16px;height:16px;opacity:0}
 .card.on .tick{background:var(--c);border-color:var(--c);color:#fff}
 .card.on .tick svg{opacity:1}
-.pr{font-family:Shrikhand,cursive;font-size:26px;line-height:1.1;color:var(--ink)}
+.pr{font-family:Fredoka,Outfit,sans-serif;font-weight:700;font-size:26px;line-height:1.1;color:var(--ink)}
 .pr small{font-family:Outfit,sans-serif;font-size:13.5px;color:var(--mut);font-weight:500;margin-left:6px}
 .ds{font-size:15px;line-height:1.45;margin:0}
 .warn{font-size:14px;color:var(--coralk);font-weight:600;margin:0;padding-left:10px;border-left:3px solid var(--coral)}
@@ -124,9 +130,9 @@ body.mine .grp.none .intro,body.mine .minih{display:none}
 .tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px}
 .dt{text-align:center;border-radius:14px;background:var(--k);color:#0d2b2a;padding:6px 4px;align-self:start}
-.dt b{display:block;font-family:Shrikhand,cursive;font-size:24px;line-height:1.1}
+.dt b{display:block;font-family:Fredoka,Outfit,sans-serif;font-weight:700;font-size:24px;line-height:1.1}
 .dt span{font-size:13px;font-weight:700}
-.tl em{font-style:normal;font-size:13px;font-weight:700;color:var(--k)}
+.tl .rg{display:block;font-size:13px;font-weight:700;color:var(--k)}
 .tl p{margin:2px 0 0;font-size:15.5px;color:#eef7f4}
 
 /* breakdown */
@@ -136,7 +142,7 @@ body.mine .grp.none .intro,body.mine .minih{display:none}
 .big div:nth-child(2){background:var(--coral);border-color:var(--coral);color:#fff}
 .big div:nth-child(2) small{color:#ffe8e8}
 .big small{display:block;font-size:14px;color:var(--mut);font-weight:600}
-.big b{display:block;font-family:Shrikhand,cursive;font-weight:400;font-size:clamp(22px,4.5vw,36px);line-height:1.15}
+.big b{display:block;font-family:Fredoka,Outfit,sans-serif;font-weight:700;font-size:clamp(22px,4.5vw,36px);line-height:1.15}
 @media(max-width:560px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.big div:nth-child(2){grid-column:1/-1;order:-1}}
 .bars{display:grid;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
 .br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
@@ -158,7 +164,7 @@ footer p{margin:0 0 8px;max-width:70em}
 .bar.hide{transform:translateY(130%)}
 .bar .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--deep);color:#fff;border-radius:20px;padding:10px 16px 12px;box-shadow:0 12px 34px rgba(0,0,0,.3)}
 .bar .l{font-size:13px;color:#bfe0da;font-weight:600}
-.bar .v{font-family:Shrikhand,cursive;font-size:24px;line-height:1.1}
+.bar .v{font-family:Fredoka,Outfit,sans-serif;font-weight:700;font-size:24px;line-height:1.1}
 .bar .r{text-align:right}
 .bar .st{font-weight:700;font-size:14.5px;display:block}
 .bar .st.ok{color:#7ee0a9}.bar .st.no{color:#ff9a9d}
@@ -337,13 +343,13 @@ const G=[
   {id:'pune1',n:'25 Dec, going',a:'Pune, near the highway',p:7500,u:'3 rooms, 1 night',d:'Leave Indore at 5 AM, reach Pune by evening.',s:'est',sn:'estimate, hotel not checked'},
   {id:'pune2',n:'2 Jan, coming back',a:'Pune, near the highway',p:7500,u:'3 rooms, 1 night',d:'Leave Goa at 6 AM, reach Pune by evening.',s:'est',sn:'estimate, hotel not checked'}]},
  {id:'south',c:'#0e7470',ic:'home',t:'South Goa stay',sub:'26–30 Dec, 4 nights',one:1,intro:'Dabolim and Arossim are near the airport: about 1.5 hours to Palolem and 45 minutes to Panjim.',items:[
-  {id:'tan',n:'Tanishka’s PoolView 3BHK',a:'Dabolim',p:46900,u:'4 nights, all charges',d:'3 bedrooms, AC, kitchen, society pool and games room. Bogmalo beach 10-20 minutes away. Free covered parking.',w:'Rating 4.2 from only 5 reviews. Pool is closed on Mondays.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1758693355730742470'},
-  {id:'aro',n:'3 bedroom flat',a:'Arossim',p:28064,u:'4 nights, incl. ₹1,000 kitchen fee',d:'Cheapest option, sleeps up to 9. Beach is a 15-minute walk. Free parking.',w:'No AC in any room, third floor with no lift, new listing with no reviews. ₹5,000 cash deposit (refunded).',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1840525119757618072'},
-  {id:'shi',n:'100-year-old Portuguese house',a:'Shiroda',p:38700,u:'4 nights',d:'4 bedrooms, jacuzzi, free cancellation. Very pretty for photos.',w:'Far from the beach, no reviews yet.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1181790949736950106'},
-  {id:'vil',n:'South Goa villa with terrace',a:'South Goa',p:45400,u:'4 nights',d:'Terrace, free parking.',w:'Rating 3.5.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'22379788'}]},
+  {id:'tan',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1758693355730742470/original/d6c5efa3-133c-454b-a7df-19dbd8becca0.jpeg?im_w=720',n:'Tanishka’s PoolView 3BHK',a:'Dabolim',p:46900,u:'4 nights, all charges',d:'3 bedrooms, AC, kitchen, society pool and games room. Bogmalo beach 10-20 minutes away. Free covered parking.',w:'Rating 4.2 from only 5 reviews. Pool is closed on Mondays.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1758693355730742470'},
+  {id:'aro',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1840525119757618072/original/a19f56ca-3a9a-420e-b2ad-faad49449ed1.jpg?im_w=720',n:'3 bedroom flat',a:'Arossim',p:28064,u:'4 nights, incl. ₹1,000 kitchen fee',d:'Cheapest option, sleeps up to 9. Beach is a 15-minute walk. Free parking.',w:'No AC in any room, third floor with no lift, new listing with no reviews. ₹5,000 cash deposit (refunded).',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1840525119757618072'},
+  {id:'shi',img:'https://a0.muscache.com/im/pictures/miso/Hosting-54156711/original/0424c8a3-8af6-47a2-badb-efe7a867bed3.jpeg?im_w=720',n:'100-year-old Portuguese house',a:'Shiroda',p:38700,u:'4 nights',d:'4 bedrooms, jacuzzi, free cancellation. Very pretty for photos.',w:'Far from the beach, no reviews yet.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1181790949736950106'},
+  {id:'vil',img:'https://a0.muscache.com/im/pictures/b1a04239-e0de-437c-a115-df8f2066328c.jpg?im_w=720',n:'South Goa villa with terrace',a:'South Goa',p:45400,u:'4 nights',d:'Terrace, free parking.',w:'Rating 3.5.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'22379788'}]},
  {id:'north',c:'#ff5a5f',ic:'home',t:'North Goa stay',sub:'30 Dec–2 Jan, 3 nights',one:1,intro:'New Year nights are expensive, but these still fit the budget.',items:[
-  {id:'can',n:'3 bedroom duplex',a:'Candolim',p:49506,u:'3 nights, all charges',d:'King bed, AC and private bathroom in every room. Private terrace for sunsets. Rating 4.83 (63 reviews), superhost. Baga is 10-15 minutes away.',w:'₹500 for check-in after 8 PM. A lady with 2 dogs lives downstairs.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'823619069770688654'},
-  {id:'cal',n:'3 bedroom flat',a:'Calangute',p:46500,u:'3 nights, all charges',d:'Rating 4.88 (33), beach is a 10-minute walk, inverter backup. Partial refund if you cancel before 23 Dec.',w:'One room has no AC. No loud music after 10 PM. Paid parking in an outside lot.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1262075950157732781'}]},
+  {id:'can',img:'https://a0.muscache.com/im/pictures/78febbb2-e7a4-4982-9ad5-3ebfa3e581a1.jpg?im_w=720',n:'3 bedroom duplex',a:'Candolim',p:49506,u:'3 nights, all charges',d:'King bed, AC and private bathroom in every room. Private terrace for sunsets. Rating 4.83 (63 reviews), superhost. Baga is 10-15 minutes away.',w:'₹500 for check-in after 8 PM. A lady with 2 dogs lives downstairs.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'823619069770688654'},
+  {id:'cal',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1262075950157732781/original/db1a5af0-52c7-4132-a6bc-d57aaab7ccd1.jpeg?im_w=720',n:'3 bedroom flat',a:'Calangute',p:46500,u:'3 nights, all charges',d:'Rating 4.88 (33), beach is a 10-minute walk, inverter backup. Partial refund if you cancel before 23 Dec.',w:'One room has no AC. No loud music after 10 PM. Paid parking in an outside lot.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1262075950157732781'}]},
  {id:'food',c:'#e08a00',ic:'food',t:'Food and drinks',sub:'9 days, 6 people',one:1,intro:'Everyday meals: breakfast, lunch, dinner, beach shacks. Cafes below are added separately, so if you pick many cafes, choose “Light” here.',items:[
   {id:'f7',n:'Light',p:37800,u:'₹700 per person per day',d:'Breakfast at the stay, a local thali once a day, sometimes a BBQ at home.',s:'est',sn:'estimate'},
   {id:'f10',n:'Normal',p:54000,u:'₹1,000 per person per day',d:'The budget from the plan doc. Dinner at shacks, a good meal now and then.',s:'est',sn:'estimate'},
@@ -407,6 +413,7 @@ const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5
 let sel=new Set(DEF);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...sel]))}catch(e){}};
 const card=(g,it)=>`<div class="card" id="c-${it.id}">
+ ${it.img?`<div class="ph"><span class="phx">${svg('home')}<span>Photo on Airbnb</span></span><img src="${it.img}" alt="Photo of ${esc(it.n)}, ${esc(it.a)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></div>`:''}
  <button type="button" class="pick" data-g="${g.id}" data-i="${it.id}" aria-pressed="false">
   <span><span class="nm">${esc(it.n)}</span>${it.a?`<span class="ar">${svg('pin')}${esc(it.a)}</span>`:''}</span>
   <span class="tick">${TICK}</span>
@@ -416,6 +423,7 @@ const card=(g,it)=>`<div class="card" id="c-${it.id}">
  ${it.w?`<p class="warn">${esc(it.w)}</p>`:''}
  ${it.s?`<div class="src"><span class="tag ${it.s}">${it.s==='ok'?'checked':'estimate'}</span>${esc(it.sn||'')}${it.l?` · <a href="${it.l}" target="_blank" rel="noopener">See today's price on Airbnb</a>`:''}</div>`:''}
 </div>`;
+document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.parentNode&&t.parentNode.classList.contains('ph'))t.remove()},true);
 $('groups').innerHTML=G.map(g=>{
  const paid=g.items.filter(i=>i.p),free=g.items.filter(i=>!i.p);
  return `<section class="grp" id="${g.id}" style="--c:${g.c}">
@@ -427,7 +435,7 @@ $('groups').innerHTML=G.map(g=>{
  </section>`}).join('');
 const short={car:'Car',pune:'Pune',south:'South stay',north:'North stay',food:'Food',cafe:'Cafes',act:'Sightseeing',nye:'NYE party',xtra:'Extras'};
 $('jump').innerHTML='<button type="button" id="mine" aria-pressed="false">Show only my picks</button>'+G.map(g=>`<a href="#${g.id}">${short[g.id]} <i id="n-${g.id}">0</i></a>`).join('')+'<a href="#plan">Day by day</a><a href="#hisaab">Breakdown</a>';
-$('days').innerHTML=DAYS.map(d=>`<li style="--k:${REG[d[3]][1]}"><div class="dt"><b>${d[0]}</b><span>${d[1]} · ${d[2]}</span></div><div><em>${REG[d[3]][0]}</em><p>${esc(d[4])}</p></div></li>`).join('');
+$('days').innerHTML=DAYS.map(d=>`<li style="--k:${REG[d[3]][1]}"><div class="dt"><b>${d[0]}</b><span>${d[1]} · ${d[2]}</span></div><div><span class="rg">${REG[d[3]][0]}</span><p>${esc(d[4])}</p></div></li>`).join('');
 
 function draw(){
  let tot=0,n=0;const lines=[];

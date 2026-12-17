@@ -119,10 +119,10 @@ section.grp{padding-top:clamp(28px,4vw,44px)}
 .mini .ds{font-size:14px}
 .minih{font-weight:700;margin:22px 0 0;font-size:16px}
 .slide{position:relative}
-.track{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px 2px 8px;margin:0 -2px}
-.track::-webkit-scrollbar{display:none}
-.track:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:20px}
-.track>.card{flex:0 0 min(86%,400px);scroll-snap-align:center}
+.strack{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px 2px 8px;margin:0 -2px}
+.strack::-webkit-scrollbar{display:none}
+.strack:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:20px}
+.strack>.card{flex:0 0 min(86%,400px);scroll-snap-align:center}
 .snav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
 .snav button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 .snav button svg{width:20px;height:20px}
@@ -133,7 +133,7 @@ section.grp{padding-top:clamp(28px,4vw,44px)}
 .dots i.on{width:18px;background:var(--c)}
 .cnt{font-weight:700;font-size:14px;color:var(--mut);min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
 .slide.one .snav{display:none}
-.slide.one .track>.card{flex-basis:100%}
+.slide.one .strack>.card{flex-basis:100%}
 .minih span{font-weight:500;color:var(--mut);font-size:14px}
 .empty{display:none;color:var(--mut);font-size:15px;margin:4px 0 0}
 body.mine .card:not(.on){display:none}
@@ -484,7 +484,7 @@ $('groups').innerHTML=G.map(g=>{
  <div class="gh"><span class="sw">${svg(g.ic)}</span><div><h2>${esc(g.t)}</h2><span class="rule">${g.sub?esc(g.sub)+' · ':''}${g.info?'Tick the ones you want to try':g.one?'Pick one, or none':'Pick as many as you like'}</span></div>${g.info?'':`<span class="gsum" id="s-${g.id}">₹0</span>`}</div>
  <p class="intro">${esc(g.intro)}</p>
  <p class="empty">Nothing picked here.</p>
- ${g.sl?`<div class="slide"><div class="track" tabindex="0" role="group" aria-label="${esc(g.t)}: swipe or use the arrows to see more">${[...paid,...free].map(it=>card(g,it)).join('')}</div><div class="snav"><button type="button" class="sp" aria-label="Previous">${svg('prev')}</button><span class="dots" aria-hidden="true"></span><span class="cnt" aria-live="polite"></span><button type="button" class="sn" aria-label="Next">${svg('next')}</button></div></div>`
+ ${g.sl?`<div class="slide"><div class="strack" tabindex="0" role="group" aria-label="${esc(g.t)}: swipe or use the arrows to see more">${[...paid,...free].map(it=>card(g,it)).join('')}</div><div class="snav"><button type="button" class="sp" aria-label="Previous">${svg('prev')}</button><span class="dots" aria-hidden="true"></span><span class="cnt" aria-live="polite"></span><button type="button" class="sn" aria-label="Next">${svg('next')}</button></div></div>`
  :`<div class="cards">${paid.map(it=>card(g,it)).join('')}</div>
  ${free.length?`<p class="minih">Free places <span>· tick the ones you want to see</span></p><div class="mini">${free.map(it=>card(g,it)).join('')}</div>`:''}`}
  </section>`}).join('');
@@ -537,7 +537,7 @@ $('copy').onclick=()=>{
 };
 const raf=window.requestAnimationFrame?f=>requestAnimationFrame(f):f=>setTimeout(f,16);
 const slides=[...document.querySelectorAll('.slide')].map(el=>{
- const tr=el.querySelector('.track'),dots=el.querySelector('.dots'),cnt=el.querySelector('.cnt'),pv=el.querySelector('.sp'),nx=el.querySelector('.sn');
+ const tr=el.querySelector('.strack'),dots=el.querySelector('.dots'),cnt=el.querySelector('.cnt'),pv=el.querySelector('.sp'),nx=el.querySelector('.sn');
  let cards=[],cur=0;
  const vis=()=>[...tr.children].filter(c=>getComputedStyle(c).display!=='none');
  const at=()=>{const m=tr.scrollLeft+tr.clientWidth/2;let b=0,d=1e9;cards.forEach((c,i)=>{const x=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(x<d){d=x;b=i}});return b};

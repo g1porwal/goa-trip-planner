@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="hi-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goa trip planner</title>
-<meta name="claude:search" content="A mobile-friendly Goa road trip planner for three couples, written in simple Hinglish. Pick stays, cafes, activities, food level and a New Year's Eve party, and a running total shows the cost for the group and per couple against a budget. Sunset-sea colours with an illustrated beach header, a day-by-day plan and a copyable summary. Works like a trip budget calculator or itinerary cost estimator.">
+<meta name="claude:search" content="A mobile-friendly Goa road trip planner for three couples, written in simple English. Pick stays, cafes, activities, food level and a New Year's Eve party, and a running total shows the cost for the group and per couple against a budget. Sunset-sea colours with an illustrated beach header, a day-by-day plan and a copyable summary. Works like a trip budget calculator or itinerary cost estimator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -104,11 +104,11 @@ footer{padding:22px 0 10px;font-size:13.5px;color:var(--mut)}
 <header class="hero">
   <div class="wrap">
     <div>
-      <h1>Goa trip: 3 couples, ek car, ₹1 lakh per couple</h1>
-      <p>Jo stay, cafe, party aur activity pasand ho, us par tap karo. Neeche wali patti mein group ka total aur har couple ka kharcha turant dikhega.</p>
-      <div class="facts"><span>25 Dec – 3 Jan</span><span>6 log</span><span>South 4 raat</span><span>North 3 raat</span><span>Indore → Pune → Goa</span></div>
+      <h1>Goa trip: 3 couples, one car, ₹1 lakh per couple</h1>
+      <p>Tap the stays, cafes, parties and activities you like. The bar at the bottom shows the group total and the cost per couple right away.</p>
+      <div class="facts"><span>25 Dec – 3 Jan</span><span>6 people</span><span>South: 4 nights</span><span>North: 3 nights</span><span>Indore → Pune → Goa</span></div>
     </div>
-    <svg viewBox="0 0 520 300" role="img" aria-label="Goa ka sunset: samundar, nariyal ke ped aur beach par car">
+    <svg viewBox="0 0 520 300" role="img" aria-label="Goa sunset: the sea, coconut trees and a car on the beach">
       <circle cx="300" cy="170" r="70" fill="#ffd36b"/>
       <circle cx="300" cy="170" r="92" fill="#ffd36b" opacity=".25"/>
       <path d="M0 185 Q130 172 260 184 T520 182 V300 H0Z" fill="#0b6b73"/>
@@ -137,52 +137,52 @@ footer{padding:22px 0 10px;font-size:13.5px;color:var(--mut)}
   </div>
 </header>
 
-<nav class="jump" aria-label="Section par jao"><div class="wrap" id="jump"></div></nav>
+<nav class="jump" aria-label="Jump to a section"><div class="wrap" id="jump"></div></nav>
 
 <main class="wrap">
   <div class="note">
-    <b>Daam kahan se aaye:</b> stay ke daam humne <b>18 Dec 2026</b> ko Airbnb par 6 logon ke liye, saare charges milaakar dekhe the. Ye page Airbnb se abhi ka (live) daam khud nahi la sakta, isliye har stay par <b>“Airbnb par abhi ka daam”</b> link hai, wahan dates daalkar check kar lo. Hara tag = kisi site par dekha hua, narangi tag = andaza. Tumhare chune hue options isi browser mein yaad rehte hain, doosre phone par nahi.
+    <b>Where the prices come from:</b> stay prices were checked on Airbnb on <b>18 Dec 2026</b> for 6 people, with all charges included. This page can't fetch live prices from Airbnb, so every stay has a <b>“See today's price on Airbnb”</b> link where you can enter the dates and check. Green tag = seen on a website, orange tag = estimate. Your picks are remembered in this browser only, not on other phones.
   </div>
   <div id="groups"></div>
 
   <section class="grp" id="plan">
-    <div class="gh"><h2>Din-ba-din plan</h2><span class="rule">doc wala plan</span></div>
+    <div class="gh"><h2>Day-by-day plan</h2><span class="rule">from the trip plan doc</span></div>
     <div class="days" id="days"></div>
   </section>
 
   <section class="grp" id="hisaab" style="border:0">
-    <div class="gh"><h2>Pura hisaab</h2><span class="rule" id="cnt"></span></div>
+    <div class="gh"><h2>Full cost breakdown</h2><span class="rule" id="cnt"></span></div>
     <div class="sumbox">
       <div class="big">
-        <div><small>Group total (6 log)</small><b id="gT">₹0</b></div>
-        <div><small>Har couple</small><b id="gC">₹0</b></div>
-        <div><small>Har insaan</small><b id="gP">₹0</b></div>
+        <div><small>Group total (6 people)</small><b id="gT">₹0</b></div>
+        <div><small>Per couple</small><b id="gC">₹0</b></div>
+        <div><small>Per person</small><b id="gP">₹0</b></div>
       </div>
       <div class="rows" id="rows"></div>
       <div class="btns">
-        <button class="btn" id="copy" type="button">Hisaab copy karo</button>
-        <button class="btn ghost" id="def" type="button">Suggested plan wapas lao</button>
-        <button class="btn ghost" id="clr" type="button">Sab hatao</button>
+        <button class="btn" id="copy" type="button">Copy the breakdown</button>
+        <button class="btn ghost" id="def" type="button">Bring back the suggested plan</button>
+        <button class="btn ghost" id="clr" type="button">Clear all</button>
       </div>
       <div id="msg" role="status"></div>
     </div>
   </section>
 
   <footer>
-    Kuch bhi book nahi hua hai. Daam booking ke waqt badal sakte hain, khaaskar New Year ke hafte mein.
-    Daam ke source: stays Airbnb (18 Dec), parties <a href="https://itsgoa.com/festivals/new-years-eve-in-goa-2026-parties">itsgoa</a>, cafes <a href="https://www.district.in/blog/instagrammable-cafes-in-goa">District</a>, Dudhsagar <a href="https://traveltriangle.com/goa-tourism/places-to-visit/dudhsagar-waterfall/entry-fees">TravelTriangle</a>, cruise <a href="https://www.trawell.in/goa/panjim/river-cruise-mandovi-river">Trawell</a>, Butterfly beach <a href="https://trip101.com/article/butterfly-beach-goa">Trip101</a>.
+    Nothing is booked yet. Prices can change by the time you book, especially in New Year week.
+    Price sources: stays Airbnb (18 Dec), parties <a href="https://itsgoa.com/festivals/new-years-eve-in-goa-2026-parties">itsgoa</a>, cafes <a href="https://www.district.in/blog/instagrammable-cafes-in-goa">District</a>, Dudhsagar <a href="https://traveltriangle.com/goa-tourism/places-to-visit/dudhsagar-waterfall/entry-fees">TravelTriangle</a>, cruise <a href="https://www.trawell.in/goa/panjim/river-cruise-mandovi-river">Trawell</a>, Butterfly beach <a href="https://trip101.com/article/butterfly-beach-goa">Trip101</a>.
   </footer>
 </main>
 
 <div class="bar" aria-live="polite">
   <div class="wrap">
     <div>
-      <div class="l">Har couple ka kharcha · budget ₹1,00,000</div>
+      <div class="l">Cost per couple · budget ₹1,00,000</div>
       <div class="v" id="bC">₹0 <small></small></div>
     </div>
     <div>
       <div class="st" id="bS"></div>
-      <a href="#hisaab">Pura hisaab</a>
+      <a href="#hisaab">Full breakdown</a>
     </div>
     <div class="meter" id="bM"><i></i></div>
   </div>
@@ -192,72 +192,72 @@ footer{padding:22px 0 10px;font-size:13.5px;color:var(--mut)}
 {
 const AIR='https://www.airbnb.com/rooms/';
 const G=[
- {id:'car',t:'Gaadi, diesel aur toll',one:1,intro:'Indore → Pune → Goa aur wapas, lagbhag 2,350 km. Goa ke andar ghoomna bhi isi mein hai.',items:[
-  {id:'suv',n:'Ek badi SUV (Innova/XUV700 jaisi)',p:27500,u:'6 log, poori trip',d:'Sab ek saath, kharcha aadha. 6 bag ke liye roof carrier ya chhota saaman rakho.',s:'est',sn:'andaza ₹25-30 hazaar'},
-  {id:'two',n:'Do car',p:55000,u:'poori trip',d:'Jagah zyada, par diesel-toll lagbhag dugna. Stay par do parking chahiye.',s:'est',sn:'andaza'}]},
- {id:'pune',t:'Raste ka stay: Pune',intro:'Ek din mein 1,000 km ki drive bahut thaka degi, isliye Pune mein ek raat jaate aur ek raat aate. Hinjewadi/Wakad mein highway ke paas budget hotel, 3 room.',items:[
-  {id:'pune1',n:'25 Dec, jaate waqt',a:'Pune, highway ke paas',p:7500,u:'3 room, 1 raat',d:'Subah 5 baje Indore se niklo, shaam tak Pune.',s:'est',sn:'andaza, hotel check nahi kiya'},
-  {id:'pune2',n:'2 Jan, aate waqt',a:'Pune, highway ke paas',p:7500,u:'3 room, 1 raat',d:'Subah 6 baje Goa se niklo, shaam tak Pune.',s:'est',sn:'andaza, hotel check nahi kiya'}]},
- {id:'south',t:'South Goa stay (26-30 Dec, 4 raat)',one:1,intro:'Ek chuno. Dabolim/Arossim airport wale ilaake mein hain: Palolem ~1.5 ghante, Panjim ~45 minute.',items:[
-  {id:'tan',n:'Tanishka’s PoolView 3BHK',a:'Dabolim',p:46900,u:'4 raat, sab charges',d:'3 bedroom, AC, kitchen, society ka pool aur games room. Bogmalo beach 10-20 minute. Free covered parking.',w:'Rating 4.2, sirf 5 review. Pool Monday ko band.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1758693355730742470'},
-  {id:'aro',n:'3 bedroom flat',a:'Arossim',p:28064,u:'4 raat, kitchen ₹1,000 mila ke',d:'Sabse sasta, 9 log tak. Beach 15 minute paidal. Free parking.',w:'Kisi room mein AC nahi, teesri manzil bina lift, naya hai (koi review nahi). ₹5,000 cash deposit (wapas milega).',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1840525119757618072'},
-  {id:'shi',n:'100 saal purana Portuguese ghar',a:'Shiroda',p:38700,u:'4 raat',d:'4 bedroom, jacuzzi, free cancellation. Photo ke liye bahut sundar.',w:'Beach se door, abhi koi review nahi.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1181790949736950106'},
-  {id:'vil',n:'South Goa villa, terrace wala',a:'South Goa',p:45400,u:'4 raat',d:'Terrace, free parking.',w:'Rating 3.5.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'22379788'}]},
- {id:'north',t:'North Goa stay (30 Dec-2 Jan, 3 raat)',one:1,intro:'Ek chuno. New Year ki raatein mehngi hoti hain, fir bhi ye budget mein aate hain.',items:[
-  {id:'can',n:'3 bedroom duplex',a:'Candolim',p:49506,u:'3 raat, sab charges',d:'Har room mein king bed, AC aur apna bathroom. Private terrace se sunset. Rating 4.83 (63 review), superhost. Baga 10-15 minute.',w:'Raat 8 baje ke baad check-in par ₹500. Neeche ek aunty 2 kutton ke saath rehti hain.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'823619069770688654'},
-  {id:'cal',n:'3 bedroom flat',a:'Calangute',p:46500,u:'3 raat, sab charges',d:'Rating 4.88 (33), beach 10 minute paidal, inverter backup. 23 Dec se pehle cancel karo to kuch paise wapas.',w:'Ek room mein AC nahi. Raat 10 ke baad tez music nahi. Parking paise deke, bahar ke lot mein.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1262075950157732781'}]},
- {id:'food',t:'Khana-peena (9 din, 6 log)',one:1,intro:'Roz ka normal khana: nashta, lunch, dinner, beach shack. Cafe neeche alag se judte hain, isliye zyada cafe chuno to yahan “Kam” rakho.',items:[
-  {id:'f7',n:'Kam',p:37800,u:'₹700 per insaan roz',d:'Ghar par nashta, ek time local thali, kabhi kabhi BBQ ghar par.',s:'est',sn:'andaza'},
-  {id:'f10',n:'Normal',p:54000,u:'₹1,000 per insaan roz',d:'Doc wala budget. Shack par dinner, beech beech mein achha khana.',s:'est',sn:'andaza'},
-  {id:'f15',n:'Maze se',p:81000,u:'₹1,500 per insaan roz',d:'Roz ek achhi jagah, drinks ke saath.',s:'est',sn:'andaza'}]},
- {id:'cafe',t:'Instagram wale cafes',intro:'Jitne chaho chuno. Daam 6 logon ki ek visit ka hai (cost for two × 3).',items:[
-  {id:'moji',n:'Mojigao',a:'Assagao',p:2850,u:'1 visit',d:'Hariyali, lakdi ka interior, latakti lights. 31 Dec ka late brunch yahan.',s:'ok',sn:'District: ₹950 for two'},
-  {id:'neig',n:'Neighbors',a:'Assagao',p:8100,u:'1 visit',d:'Khuli baithak, rangeen kone.',s:'ok',sn:'District: ₹2,700 for two'},
-  {id:'baba',n:'Baba Au Rhum 2.0',a:'Vagator',p:10500,u:'1 visit',d:'Pool view, kaanch ki chhat wali entry.',s:'ok',sn:'District: ₹3,500 for two'},
-  {id:'artj',n:'Artjuna',a:'Anjuna',p:5400,u:'1 visit',d:'Boho art wala mahaul.',s:'ok',sn:'District: ₹1,800 for two'},
-  {id:'coti',n:'Cafe Cotinga',a:'Anjuna',p:5400,u:'1 visit',d:'Natural light, saada aur sundar.',s:'ok',sn:'District: ₹1,800 for two'},
-  {id:'hide',n:'Hideaway',a:'Vagator',p:3300,u:'1 visit',d:'Kam roshni, cafe-bar wali shaam.',s:'ok',sn:'District: ₹1,100 for two'},
-  {id:'alfr',n:'Cafe Al Fresco',a:'Panjim',p:2850,u:'1 visit',d:'Neela-safed theme, Fontainhas ke baad jao.',s:'ok',sn:'District: ₹950 for two'},
-  {id:'kanv',n:'Kanvas',a:'Palolem',p:3000,u:'1 visit',d:'Arty mahaul, Palolem wale din.',s:'est',sn:'andaza ~₹1,000 for two',w:'Purane article (2024) se, Google Maps par check karo ki khula hai.'},
-  {id:'mand',n:'Mandala',a:'Agonda',p:3000,u:'1 visit',d:'Saada, sasta, ghar jaisa khana.',s:'est',sn:'andaza ~₹1,000 for two',w:'Purane article (2024) se, khula hai ya nahi check karo.'},
-  {id:'monp',n:'Mon Petit Frere',a:'Colva',p:3000,u:'1 visit',d:'Chhoti bakery, subah ki coffee.',s:'est',sn:'andaza ~₹1,000 for two',w:'Purane article (2024) se, khula hai ya nahi check karo.'}]},
- {id:'act',t:'Ghoomna aur activities',intro:'Paid wale 6 logon ke hisaab se jude hain. Free jagahein bhi tick kar sakte ho, total nahi badhega.',items:[
-  {id:'dudh',n:'Dudhsagar jharna, jeep safari',a:'Kulem se',p:3300,u:'6 log',d:'₹527 jeep + ₹20 entry per insaan. Aadha din. 28 Dec.',s:'ok',sn:'TravelTriangle, Nov 2026',w:'Camera le jao to ₹300 alag.'},
-  {id:'butt',n:'Butterfly beach, naav se',a:'Palolem se',p:9000,u:'6 log',d:'Chhupa hua chhota beach, naav par video bahut achha aata hai. 27 Dec.',s:'ok',sn:'Trip101: ~₹1,500 per insaan',w:'Daam fix nahi, naav wale se mol-bhaav karo.'},
-  {id:'crui',n:'Mandovi sunset cruise',a:'Panjim',p:1800,u:'6 log, 1 ghanta',d:'Shaam ~6 baje. 29 Dec.',s:'ok',sn:'Trawell: ₹300 per insaan',w:'Weekend par 1-2 ghante wait ho sakta hai.'},
-  {id:'scoo',n:'3 scooty, North Goa',a:'Candolim',p:6000,u:'3 din',d:'Parking ki tension nahi, car villa par khadi rahe. Sirf peeli-kaali number plate wali lo, helmet zaroori.',s:'est',sn:'andaza'},
-  {id:'cabo',n:'Cabo de Rama kila, sunset',a:'South',p:0,u:'free',d:'Oonchi chattan, neeche samundar. Sabse achhi photo sunset par.'},
-  {id:'pal',n:'Palolem beach',a:'South',p:0,u:'free',d:'Nariyal ke ped, rangeen jhopdiyan, subah ki walk.'},
-  {id:'cola',n:'Cola beach',a:'South',p:0,u:'free',d:'Samundar ke paas meethe paani ki neeli jheel, couple photo ke liye.'},
-  {id:'font',n:'Fontainhas ki rangeen galiyan',a:'Panjim',p:0,u:'free',d:'Reel ke liye best. Subah 8-10 baje bheed kam.'},
-  {id:'basi',n:'Basilica of Bom Jesus',a:'Old Goa',p:0,u:'free',d:'Purani imaarat, andar photo ke niyam wahin dekh lo.'},
-  {id:'chap',n:'Chapora kila',a:'North',p:0,u:'free',d:'“Dil Chahta Hai” wala kila, upar se Vagator beach.'},
-  {id:'agua',n:'Fort Aguada aur lighthouse',a:'Candolim ke paas',p:0,u:'free',d:'Candolim se 10 minute. 1 Jan ki dopahar.'},
-  {id:'vaga',n:'Vagator ki laal chattanein',a:'North',p:0,u:'free',d:'Sunset par, 1 Jan.'}]},
- {id:'nye',t:'New Year party, 31 Dec',one:1,intro:'Ek party chuno. Daam 6 logon ka hai. Jahan site ne nahi bataya ki daam per insaan hai ya per couple, wahan per insaan maan ke joda hai (zyada wala).',items:[
-  {id:'hill',n:'Hilltop, Santa After Dark',a:'Vagator',p:7794,u:'₹1,299 × 6',d:'Sabse sasta, trance/techno vibe. Candolim se 25-30 minute.',s:'ok',sn:'itsgoa, 6 Dec'},
-  {id:'chpr',n:'Chapora Reloaded',a:'Chapora',p:6000,u:'couple ₹2,000 × 3',d:'Raat 8 se subah 6:30, psytrance, LED dancers.',s:'ok',sn:'itsgoa, 6 Dec',w:'Early bird daam hai, baad mein badh sakta hai.'},
-  {id:'tito',n:'Club Tito’s',a:'Baga',p:9000,u:'couple ₹3,000 × 3',d:'Classic Goa NYE, Bollywood DJ, kai stage. Cover charge mein khana-peena le sakte ho. Candolim se 10-15 minute.',s:'ok',sn:'itsgoa, 6 Dec'},
-  {id:'mamb',n:'Cafe Mambo',a:'Baga',p:9000,u:'couple ₹3,000 × 3',d:'Chuni hui drinks unlimited, 7 PM-3 AM.',s:'ok',sn:'itsgoa, 6 Dec'},
-  {id:'lpk',n:'LPK Waterfront, Chasing 2027',a:'Nerul',p:17994,u:'₹2,999 × 6',d:'Raat 8 se subah 6, unlimited drinks, buffet, aatishbaazi. Ek ticket mein sab.',s:'ok',sn:'itsgoa, 6 Dec',w:'Per insaan ya couple, site par nahi likha.'},
-  {id:'cru2',n:'Paradise dinner cruise',a:'Panjim',p:13800,u:'₹2,300 × 6',d:'Paani par aatishbaazi, buffet, 2 drinks. Kam hungama. 9:30 PM-12:30 AM.',s:'ok',sn:'itsgoa, 6 Dec'},
-  {id:'thal',n:'Anjunadeep Open Air, Thalassa',a:'Ashwem',p:19200,u:'₹3,200 × 6',d:'Sunset se naachna, Instagram wali setting. 21+.',s:'ok',sn:'itsgoa, 6 Dec'}]},
- {id:'xtra',t:'Extra (chaho to)',intro:'Ye doc ke budget mein nahi the.',items:[
-  {id:'taxi',n:'31 Dec raat ki taxi',p:3000,u:'aana-jaana',d:'Us raat car mat chalao: jaam aur police checking. Taxi ya GoaMiles pehle se tay karo.',s:'est',sn:'andaza'},
+ {id:'car',t:'Car, diesel and tolls',one:1,intro:'Indore → Pune → Goa and back, about 2,350 km. Driving around Goa is included too.',items:[
+  {id:'suv',n:'One big SUV (Innova/XUV700 type)',p:27500,u:'6 people, whole trip',d:'Everyone together, half the cost. Use a roof carrier or keep bags small for 6 people.',s:'est',sn:'estimate ₹25-30k'},
+  {id:'two',n:'Two cars',p:55000,u:'whole trip',d:'More room, but diesel and tolls almost double. You need two parking spots at each stay.',s:'est',sn:'estimate'}]},
+ {id:'pune',t:'Stop on the way: Pune',intro:'Driving 1,000 km in one day is too tiring, so stay one night in Pune each way. A budget hotel near the highway in Hinjewadi or Wakad, 3 rooms.',items:[
+  {id:'pune1',n:'25 Dec, going',a:'Pune, near the highway',p:7500,u:'3 rooms, 1 night',d:'Leave Indore at 5 AM, reach Pune by evening.',s:'est',sn:'estimate, hotel not checked'},
+  {id:'pune2',n:'2 Jan, coming back',a:'Pune, near the highway',p:7500,u:'3 rooms, 1 night',d:'Leave Goa at 6 AM, reach Pune by evening.',s:'est',sn:'estimate, hotel not checked'}]},
+ {id:'south',t:'South Goa stay (26-30 Dec, 4 nights)',one:1,intro:'Pick one. Dabolim and Arossim are near the airport: about 1.5 hours to Palolem and 45 minutes to Panjim.',items:[
+  {id:'tan',n:'Tanishka’s PoolView 3BHK',a:'Dabolim',p:46900,u:'4 nights, all charges',d:'3 bedrooms, AC, kitchen, society pool and games room. Bogmalo beach 10-20 minutes away. Free covered parking.',w:'Rating 4.2 from only 5 reviews. Pool is closed on Mondays.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1758693355730742470'},
+  {id:'aro',n:'3 bedroom flat',a:'Arossim',p:28064,u:'4 nights, incl. ₹1,000 kitchen fee',d:'Cheapest option, sleeps up to 9. Beach is a 15-minute walk. Free parking.',w:'No AC in any room, third floor with no lift, new listing with no reviews. ₹5,000 cash deposit (refunded).',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1840525119757618072'},
+  {id:'shi',n:'100-year-old Portuguese house',a:'Shiroda',p:38700,u:'4 nights',d:'4 bedrooms, jacuzzi, free cancellation. Very pretty for photos.',w:'Far from the beach, no reviews yet.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1181790949736950106'},
+  {id:'vil',n:'South Goa villa with terrace',a:'South Goa',p:45400,u:'4 nights',d:'Terrace, free parking.',w:'Rating 3.5.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'22379788'}]},
+ {id:'north',t:'North Goa stay (30 Dec-2 Jan, 3 nights)',one:1,intro:'Pick one. New Year nights are expensive, but these still fit the budget.',items:[
+  {id:'can',n:'3 bedroom duplex',a:'Candolim',p:49506,u:'3 nights, all charges',d:'King bed, AC and private bathroom in every room. Private terrace for sunsets. Rating 4.83 (63 reviews), superhost. Baga is 10-15 minutes away.',w:'₹500 for check-in after 8 PM. A lady with 2 dogs lives downstairs.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'823619069770688654'},
+  {id:'cal',n:'3 bedroom flat',a:'Calangute',p:46500,u:'3 nights, all charges',d:'Rating 4.88 (33), beach is a 10-minute walk, inverter backup. Partial refund if you cancel before 23 Dec.',w:'One room has no AC. No loud music after 10 PM. Paid parking in an outside lot.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1262075950157732781'}]},
+ {id:'food',t:'Food and drinks (9 days, 6 people)',one:1,intro:'Everyday meals: breakfast, lunch, dinner, beach shacks. Cafes below are added separately, so if you pick many cafes, choose “Light” here.',items:[
+  {id:'f7',n:'Light',p:37800,u:'₹700 per person per day',d:'Breakfast at the stay, a local thali once a day, sometimes a BBQ at home.',s:'est',sn:'estimate'},
+  {id:'f10',n:'Normal',p:54000,u:'₹1,000 per person per day',d:'The budget from the plan doc. Dinner at shacks, a good meal now and then.',s:'est',sn:'estimate'},
+  {id:'f15',n:'Treat yourselves',p:81000,u:'₹1,500 per person per day',d:'A nice place every day, with drinks.',s:'est',sn:'estimate'}]},
+ {id:'cafe',t:'Instagram-worthy cafes',intro:'Pick as many as you like. The price is for one visit by 6 people (cost for two × 3).',items:[
+  {id:'moji',n:'Mojigao',a:'Assagao',p:2850,u:'1 visit',d:'Greenery, wooden interiors, hanging lights. Good for the late brunch on 31 Dec.',s:'ok',sn:'District: ₹950 for two'},
+  {id:'neig',n:'Neighbors',a:'Assagao',p:8100,u:'1 visit',d:'Open seating, colourful corners.',s:'ok',sn:'District: ₹2,700 for two'},
+  {id:'baba',n:'Baba Au Rhum 2.0',a:'Vagator',p:10500,u:'1 visit',d:'Pool view, glass-roof entrance.',s:'ok',sn:'District: ₹3,500 for two'},
+  {id:'artj',n:'Artjuna',a:'Anjuna',p:5400,u:'1 visit',d:'Boho, arty feel.',s:'ok',sn:'District: ₹1,800 for two'},
+  {id:'coti',n:'Cafe Cotinga',a:'Anjuna',p:5400,u:'1 visit',d:'Natural light, simple and pretty.',s:'ok',sn:'District: ₹1,800 for two'},
+  {id:'hide',n:'Hideaway',a:'Vagator',p:3300,u:'1 visit',d:'Low lights, a cafe-bar evening.',s:'ok',sn:'District: ₹1,100 for two'},
+  {id:'alfr',n:'Cafe Al Fresco',a:'Panjim',p:2850,u:'1 visit',d:'Blue-and-white theme, go after Fontainhas.',s:'ok',sn:'District: ₹950 for two'},
+  {id:'kanv',n:'Kanvas',a:'Palolem',p:3000,u:'1 visit',d:'Arty feel, on the Palolem day.',s:'est',sn:'estimate ~₹1,000 for two',w:'From an older article (2024). Check Google Maps that it is still open.'},
+  {id:'mand',n:'Mandala',a:'Agonda',p:3000,u:'1 visit',d:'Simple, cheap, home-style food.',s:'est',sn:'estimate ~₹1,000 for two',w:'From an older article (2024). Check that it is still open.'},
+  {id:'monp',n:'Mon Petit Frere',a:'Colva',p:3000,u:'1 visit',d:'Small bakery, morning coffee.',s:'est',sn:'estimate ~₹1,000 for two',w:'From an older article (2024). Check that it is still open.'}]},
+ {id:'act',t:'Sightseeing and activities',intro:'Paid ones are priced for 6 people. You can tick the free places too; the total won’t change.',items:[
+  {id:'dudh',n:'Dudhsagar waterfall, jeep safari',a:'from Kulem',p:3300,u:'6 people',d:'₹527 jeep + ₹20 entry per person. Half a day. 28 Dec.',s:'ok',sn:'TravelTriangle, Nov 2026',w:'₹300 extra if you bring a camera.'},
+  {id:'butt',n:'Butterfly Beach by boat',a:'from Palolem',p:9000,u:'6 people',d:'A small hidden beach; the boat ride makes great videos. 27 Dec.',s:'ok',sn:'Trip101: ~₹1,500 per person',w:'The price isn’t fixed, bargain with the boatmen.'},
+  {id:'crui',n:'Mandovi sunset cruise',a:'Panjim',p:1800,u:'6 people, 1 hour',d:'Around 6 PM. 29 Dec.',s:'ok',sn:'Trawell: ₹300 per person',w:'On weekends you may wait 1-2 hours.'},
+  {id:'scoo',n:'3 scooters in North Goa',a:'Candolim',p:6000,u:'3 days',d:'No parking stress, leave the car at the stay. Only rent ones with a yellow-and-black number plate; helmets are a must.',s:'est',sn:'estimate'},
+  {id:'cabo',n:'Cabo de Rama fort at sunset',a:'South',p:0,u:'free',d:'High cliff over the sea. Best photos at sunset.'},
+  {id:'pal',n:'Palolem beach',a:'South',p:0,u:'free',d:'Coconut trees and colourful huts, nice for a morning walk.'},
+  {id:'cola',n:'Cola beach',a:'South',p:0,u:'free',d:'A blue freshwater lagoon right next to the sea, great for couple photos.'},
+  {id:'font',n:'Fontainhas colourful lanes',a:'Panjim',p:0,u:'free',d:'Best spot for reels. Fewer people between 8 and 10 AM.'},
+  {id:'basi',n:'Basilica of Bom Jesus',a:'Old Goa',p:0,u:'free',d:'Old church; check the photo rules there.'},
+  {id:'chap',n:'Chapora fort',a:'North',p:0,u:'free',d:'The “Dil Chahta Hai” fort, with a view of Vagator beach.'},
+  {id:'agua',n:'Fort Aguada and lighthouse',a:'near Candolim',p:0,u:'free',d:'10 minutes from Candolim. Afternoon of 1 Jan.'},
+  {id:'vaga',n:'Vagator red cliffs',a:'North',p:0,u:'free',d:'At sunset, 1 Jan.'}]},
+ {id:'nye',t:'New Year’s Eve party, 31 Dec',one:1,intro:'Pick one party. Prices are for 6 people. Where the website didn’t say if the price is per person or per couple, it’s counted per person (the higher one).',items:[
+  {id:'hill',n:'Hilltop, Santa After Dark',a:'Vagator',p:7794,u:'₹1,299 × 6',d:'Cheapest, trance/techno vibe. 25-30 minutes from Candolim.',s:'ok',sn:'itsgoa, 6 Dec'},
+  {id:'chpr',n:'Chapora Reloaded',a:'Chapora',p:6000,u:'couple ₹2,000 × 3',d:'8 PM to 6:30 AM, psytrance, LED dancers.',s:'ok',sn:'itsgoa, 6 Dec',w:'Early bird price, it may go up later.'},
+  {id:'tito',n:'Club Tito’s',a:'Baga',p:9000,u:'couple ₹3,000 × 3',d:'Classic Goa New Year, Bollywood DJs, several stages. The cover charge can be used for food and drinks. 10-15 minutes from Candolim.',s:'ok',sn:'itsgoa, 6 Dec'},
+  {id:'mamb',n:'Cafe Mambo',a:'Baga',p:9000,u:'couple ₹3,000 × 3',d:'Selected drinks unlimited, 7 PM to 3 AM.',s:'ok',sn:'itsgoa, 6 Dec'},
+  {id:'lpk',n:'LPK Waterfront, Chasing 2027',a:'Nerul',p:17994,u:'₹2,999 × 6',d:'8 PM to 6 AM, unlimited drinks, buffet, fireworks. Everything in one ticket.',s:'ok',sn:'itsgoa, 6 Dec',w:'The site doesn’t say if this is per person or per couple.'},
+  {id:'cru2',n:'Paradise dinner cruise',a:'Panjim',p:13800,u:'₹2,300 × 6',d:'Fireworks over the water, buffet, 2 drinks. Calmer. 9:30 PM to 12:30 AM.',s:'ok',sn:'itsgoa, 6 Dec'},
+  {id:'thal',n:'Anjunadeep Open Air, Thalassa',a:'Ashwem',p:19200,u:'₹3,200 × 6',d:'Dance from sunset, a very Instagram setting. 21+.',s:'ok',sn:'itsgoa, 6 Dec'}]},
+ {id:'xtra',t:'Extras (optional)',intro:'These weren’t in the plan doc’s budget.',items:[
+  {id:'taxi',n:'Taxi on the night of 31 Dec',p:3000,u:'there and back',d:'Don’t drive that night: traffic jams and police checks. Book a taxi or GoaMiles in advance.',s:'est',sn:'estimate'},
   {id:'home',n:'HOME Music Festival',a:'Vagator',p:23994,u:'₹3,999 × 6',d:'29 Dec Arijit Singh, 30 Dec Karan Aujla, 1-10 PM.',s:'ok',sn:'itsgoa, 6 Dec'}]}
 ];
 const DEF=['suv','pune1','pune2','tan','can','f10','moji','alfr','hide','dudh','crui','scoo','cabo','pal','font','chap','agua','hill','taxi'];
 const DAYS=[
- ['25 Dec','Shukr','Subah 5 baje Indore se. Dhule, Nashik hote hue shaam tak Pune (~570 km). Jaldi so jao.'],
- ['26 Dec','Shani','Subah 5 baje Pune se, ghaat din mein paar karo. Dopahar 2-3 baje South Goa check-in. Shaam Bogmalo/Utorda beach sunset, shack par dinner.'],
- ['27 Dec','Ravi','Palolem beach, naav se Butterfly beach. Shaam Cabo de Rama kile se sunset. Raat Agonda/Palolem mein dinner.'],
- ['28 Dec','Som','Subah jaldi Dudhsagar (Kulem se jeep). Shaam aaram ya ghar par BBQ night.'],
- ['29 Dec','Mangal','Old Goa ke church, fir Fontainhas ki galiyan aur Cafe Al Fresco. Shaam Mandovi sunset cruise.'],
- ['30 Dec','Budh','North Goa shift (~1-1.5 ghanta). Shaam Chapora kila sunset, raat Baga/Tito’s lane mein ghoomna.'],
- ['31 Dec','Guru','Dopahar tak aaram, Assagao cafe mein late brunch. Shaam 6 tak taiyaar, fir NYE party (taxi se).'],
- ['1 Jan','Shukr','Der se utho. Fort Aguada, Sinquerim beach. Shaam Vagator sunset, aakhri dinner, packing.'],
- ['2 Jan','Shani','Subah 6 baje Goa se, shaam tak Pune.'],
- ['3 Jan','Ravi','Subah jaldi Pune se, shaam tak Indore.']];
+ ['25 Dec','Fri','Leave Indore at 5 AM. Via Dhule and Nashik, reach Pune by evening (~570 km). Sleep early.'],
+ ['26 Dec','Sat','Leave Pune at 5 AM and cross the ghats in daylight. Check in to South Goa by 2-3 PM. Sunset at Bogmalo or Utorda beach, dinner at a shack.'],
+ ['27 Dec','Sun','Palolem beach, then a boat to Butterfly Beach. Sunset from Cabo de Rama fort. Dinner in Agonda or Palolem.'],
+ ['28 Dec','Mon','Early morning Dudhsagar (jeep from Kulem). Evening off, or a BBQ night at the stay.'],
+ ['29 Dec','Tue','Old Goa churches, then the Fontainhas lanes and Cafe Al Fresco. Mandovi sunset cruise in the evening.'],
+ ['30 Dec','Wed','Move to North Goa (~1-1.5 hours). Sunset at Chapora fort, then walk around Baga and Tito’s Lane at night.'],
+ ['31 Dec','Thu','Rest till afternoon, late brunch at an Assagao cafe. Get ready by 6 PM, then the New Year party (by taxi).'],
+ ['1 Jan','Fri','Sleep in. Fort Aguada and Sinquerim beach. Vagator sunset, last dinner, packing.'],
+ ['2 Jan','Sat','Leave Goa at 6 AM, reach Pune by evening.'],
+ ['3 Jan','Sun','Leave Pune early, reach Indore by evening.']];
 const BUDGET=100000;
 const KEY='goa-trip-picks-v1';
 const $=i=>document.getElementById(i);
@@ -270,14 +270,14 @@ const card=(g,it)=>`<button type="button" class="card${it.p===0?' free':''}" dat
  <div class="pr">${it.p?inr(it.p):'Free'}<small>${esc(it.u||'')}</small></div>
  <div class="ds">${esc(it.d||'')}</div>
  ${it.w?`<div class="warn">${esc(it.w)}</div>`:''}
- ${it.s?`<div class="src"><span class="tag ${it.s}">${it.s==='ok'?'dekha hua':'andaza'}</span>${esc(it.sn||'')}${it.l?` · <a href="${it.l}" target="_blank" rel="noopener">Airbnb par abhi ka daam</a>`:''}</div>`:''}
+ ${it.s?`<div class="src"><span class="tag ${it.s}">${it.s==='ok'?'checked':'estimate'}</span>${esc(it.sn||'')}${it.l?` · <a href="${it.l}" target="_blank" rel="noopener">See today's price on Airbnb</a>`:''}</div>`:''}
 </button>`;
 $('groups').innerHTML=G.map(g=>`<section class="grp" id="${g.id}">
- <div class="gh"><h2>${esc(g.t)}</h2><span class="rule">${g.one?'Ek chuno (ya koi nahi)':'Jitne chaho'} · <span class="sum" id="s-${g.id}">₹0</span></span></div>
+ <div class="gh"><h2>${esc(g.t)}</h2><span class="rule">${g.one?'Pick one (or none)':'Pick any'} · <span class="sum" id="s-${g.id}">₹0</span></span></div>
  <p class="intro">${esc(g.intro)}</p>
  <div class="cards">${g.items.map(it=>card(g,it)).join('')}</div></section>`).join('');
-const short={car:'Gaadi',pune:'Pune',south:'South stay',north:'North stay',food:'Khana',cafe:'Cafes',act:'Ghoomna',nye:'NYE party',xtra:'Extra'};
-$('jump').innerHTML=G.map(g=>`<a href="#${g.id}">${short[g.id]}</a>`).join('')+'<a href="#plan">Plan</a><a href="#hisaab">Hisaab</a>';
+const short={car:'Car',pune:'Pune',south:'South stay',north:'North stay',food:'Food',cafe:'Cafes',act:'Sightseeing',nye:'NYE party',xtra:'Extras'};
+$('jump').innerHTML=G.map(g=>`<a href="#${g.id}">${short[g.id]}</a>`).join('')+'<a href="#plan">Plan</a><a href="#hisaab">Total</a>';
 $('days').innerHTML=DAYS.map(d=>`<div class="day"><b>${d[0]}<span>${d[1]}</span></b><p>${esc(d[2])}</p></div>`).join('');
 
 function draw(){
@@ -291,14 +291,14 @@ function draw(){
  }
  const pc=tot/3;
  $('gT').textContent=inr(tot);$('gC').textContent=inr(pc);$('gP').textContent=inr(tot/6);
- $('cnt').textContent=n+' cheezein chuni';
- $('rows').innerHTML=lines.map(l=>`<div class="row${l.s||l.names.length?'':' empty'}"><span>${esc(l.t)}${l.names.length?`<br><small style="color:var(--mut)">${esc(l.names.join(', '))}</small>`:''}</span><span>${l.names.length?inr(l.s):'kuch nahi chuna'}</span></div>`).join('');
+ $('cnt').textContent=n+' picked';
+ $('rows').innerHTML=lines.map(l=>`<div class="row${l.s||l.names.length?'':' empty'}"><span>${esc(l.t)}${l.names.length?`<br><small style="color:var(--mut)">${esc(l.names.join(', '))}</small>`:''}</span><span>${l.names.length?inr(l.s):'nothing picked'}</span></div>`).join('');
  const v=$('bC');v.firstChild.nodeValue=inr(pc)+' ';v.querySelector('small').textContent='group '+inr(tot);
  const left=BUDGET-pc,st=$('bS'),m=$('bM');
  m.querySelector('i').style.width=Math.min(100,pc/BUDGET*100)+'%';
  m.classList.toggle('over',left<0);
  st.className='st '+(left>=0?'ok':'no');
- st.textContent=left>=0?inr(left)+' bachat':inr(-left)+' zyada';
+ st.textContent=left>=0?inr(left)+' left':inr(-left)+' over';
  save();window.claude?.hot?.snapshot?.(()=>({sel:[...sel]}));
 }
 $('groups').addEventListener('click',e=>{
@@ -308,15 +308,15 @@ $('groups').addEventListener('click',e=>{
  if(sel.has(id))sel.delete(id);else{if(g.one)g.items.forEach(it=>sel.delete(it.id));sel.add(id)}
  draw();
 });
-$('def').onclick=()=>{sel=new Set(DEF);draw();$('msg').textContent='Suggested plan wapas aa gaya.'};
-$('clr').onclick=()=>{sel=new Set();draw();$('msg').textContent='Sab hata diya.'};
+$('def').onclick=()=>{sel=new Set(DEF);draw();$('msg').textContent='Suggested plan is back.'};
+$('clr').onclick=()=>{sel=new Set();draw();$('msg').textContent='Cleared everything.'};
 $('copy').onclick=()=>{
- let tot=0;const out=['Goa trip 25 Dec-3 Jan, 6 log (3 couple)',''];
+ let tot=0;const out=['Goa trip 25 Dec-3 Jan, 6 people (3 couples)',''];
  for(const g of G){const its=g.items.filter(it=>sel.has(it.id));if(!its.length)continue;
   const s=its.reduce((a,it)=>a+it.p,0);tot+=s;out.push(g.t+': '+inr(s));its.forEach(it=>out.push('  - '+it.n+(it.a?' ('+it.a+')':'')+': '+(it.p?inr(it.p):'free')));}
- out.push('','Group total: '+inr(tot),'Har couple: '+inr(tot/3)+' (budget ₹1,00,000)','Har insaan: '+inr(tot/6),'','Stay ke daam 18 Dec 2026 ko Airbnb par dekhe, baaki andaza. Kuch book nahi hua.');
+ out.push('','Group total: '+inr(tot),'Per couple: '+inr(tot/3)+' (budget ₹1,00,000)','Per person: '+inr(tot/6),'','Stay prices checked on Airbnb on 18 Dec 2026, the rest are estimates. Nothing is booked.');
  const txt=out.join('\n');
- navigator.clipboard.writeText(txt).then(()=>{$('msg').textContent='Copy ho gaya. WhatsApp group mein paste kar do.'}).catch(()=>{$('msg').textContent='Copy nahi hua, is browser ne rok diya.'});
+ navigator.clipboard.writeText(txt).then(()=>{$('msg').textContent='Copied. Paste it in the WhatsApp group.'}).catch(()=>{$('msg').textContent='Couldn’t copy; this browser blocked it.'});
 };
 const start=d=>{
  let s=d&&Array.isArray(d.sel)?d.sel:null;

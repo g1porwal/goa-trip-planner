@@ -118,6 +118,22 @@ section.grp{padding-top:clamp(28px,4vw,44px)}
 .mini .nm{font-size:16px}
 .mini .ds{font-size:14px}
 .minih{font-weight:700;margin:22px 0 0;font-size:16px}
+.slide{position:relative}
+.track{position:relative;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px 2px 8px;margin:0 -2px}
+.track::-webkit-scrollbar{display:none}
+.track:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:20px}
+.track>.card{flex:0 0 min(86%,400px);scroll-snap-align:center}
+.snav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+.snav button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.snav button svg{width:20px;height:20px}
+.snav button:disabled{opacity:.35;cursor:default}
+.snav button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s,background .2s}
+.dots i.on{width:18px;background:var(--c)}
+.cnt{font-weight:700;font-size:14px;color:var(--mut);min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums}
+.slide.one .snav{display:none}
+.slide.one .track>.card{flex-basis:100%}
 .minih span{font-weight:500;color:var(--mut);font-size:14px}
 .empty{display:none;color:var(--mut);font-size:15px;margin:4px 0 0}
 body.mine .card:not(.on){display:none}
@@ -326,6 +342,7 @@ footer p{margin:0 0 8px;max-width:70em}
 <script>
 {
 const AIR='https://www.airbnb.com/rooms/';
+const MAPS='https://www.google.com/maps/search/?api=1&query=';
 const IC={
  car:'<path d="M5 16h14M6 16l1.5-5h9L18 16M4 16v3h3v-2M20 16v3h-3v-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
  bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.1" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
@@ -335,7 +352,9 @@ const IC={
  cup:'<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h2a2 2 0 0 1 0 4h-2M9 3v3M12 3v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>',
  pin:'<path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/>',
  star:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z" fill="currentColor"/>',
- plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'};
+ plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ prev:'<path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ next:'<path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'};
 const G=[
  {id:'car',c:'#2f7fd8',ic:'car',t:'Car, diesel and tolls',one:1,intro:'Indore → Pune → Goa and back, about 2,350 km. Driving around Goa is included too.',items:[
   {id:'suv',n:'One big SUV (Innova/XUV700 type)',p:27500,u:'6 people, whole trip',d:'Everyone together, half the cost. Use a roof carrier or keep bags small for 6 people.',s:'est',sn:'estimate ₹25-30k'},
@@ -346,44 +365,73 @@ const G=[
  {id:'road',c:'#8a5cd1',ic:'food',t:'Food on the road days',sub:'4 days, 6 people',intro:'Meals on the 4 driving days: dhabas on the highway, dinner in Pune, and the 27 Dec dinner in Goa. ₹1,000 per person per day.',items:[
   {id:'rd1',n:'Going: 26 and 27 Dec',a:'Indore → Pune → Goa',p:12000,u:'₹1,000 × 6 people × 2 days',d:'Breakfast and lunch on the highway, dinner in Pune on 26 Dec. On 27 Dec, lunch on the way and dinner in Goa.',s:'est',sn:'your figure, ₹1,000 per person per day'},
   {id:'rd2',n:'Coming back: 2 and 3 Jan',a:'Goa → Pune → Indore',p:12000,u:'₹1,000 × 6 people × 2 days',d:'Breakfast on the road, dinner in Pune on 2 Jan. All meals on the drive home on 3 Jan.',s:'est',sn:'your figure, ₹1,000 per person per day'}]},
- {id:'south',c:'#0e7470',ic:'home',t:'South Goa stay',sub:'27–30 Dec, 3 nights',one:1,intro:'All 6 are rated 4.6 or more on Airbnb and fit 6 people in 3 bedrooms. Prices are the full Airbnb total for 27–30 Dec (check-in 27 Dec, check-out the morning of 30 Dec), 6 guests, checked on each listing on 18 Dec. Dabolim is near the airport, Canacona is far south near Palolem, and Colva, Varca and Camorlim are in between.',items:[
-  {id:'chb',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1527213917899114193/original/1939b337-74eb-4f53-8dd2-8a686f5891bb.jpeg?im_w=720',n:'Cherry Blossom Hideaway, 3BHK flat',a:'Dabolim',p:31252,u:'27–30 Dec, 3 nights, all charges',d:'Rated 4.9 from 67 reviews, Guest favorite, superhost. 3 bedrooms with AC, big society pool with slides, gym and clubhouse. Cheapest of the six, with a host discount (was ₹44,016).',w:'Pool is shared and open 7 AM to 8 PM. 2 bathrooms for 6 people. About 5 minutes from the airport, so you hear some planes.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'1527213917899114193'},
-  {id:'lak',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1686097330729865772/original/37c1cfc9-95f2-4e14-9137-6b9ce746a214.jpeg?im_w=720',n:'Lakefront 3BR villa, private pool',a:'Camorlim',p:57833,u:'27–30 Dec, 3 nights, all charges',d:'Rated 5.0 from 26 reviews, Guest favorite. Own pool, lake view, garden with a hammock, 5 ACs, 3 bathrooms, daily cleaning. Colva and Benaulim beaches about 20 minutes away.',w:'₹5,000 deposit (refunded) and ID for every guest. Check-in 2 PM, check-out 11 AM.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'1686097330729865772'},
-  {id:'jal',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6MTM4MDM1Njg3MDIzODM5NDc5Nw==/original/498410c3-f5fc-4ae4-b828-eccc69198f9e.jpeg?im_w=720',n:'Element Stays Jal, riverside 3BHK',a:'Talpona, Canacona',p:63000,u:'27–30 Dec, 3 nights, all charges',d:'Rated 4.88 from 49 reviews, Guest favorite, superhost. Right on the river with coconut trees, AC in all bedrooms, free cancellation. Talpona and Patnem beaches 5 minutes away, Palolem 15.',w:'Pool shared with 3 flats, no music or drinks in it, quiet after 10 PM. 2 bathrooms. About 1.5 hours from the airport side.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'1380356870238394797'},
-  {id:'sak',img:'https://a0.muscache.com/im/pictures/miso/Hosting-50867469/original/5829736f-052f-41b2-b14e-25e62a178345.jpeg?im_w=720',n:'Sakura 3BHK villa with breakfast',a:'Colva',p:79700,u:'27–30 Dec, 3 nights, all charges',d:'Rated 4.79 from 121 reviews, the most reviewed here. Free breakfast every day, every bedroom has its own bathroom, caretaker, terrace for a BBQ. Betalbatim beach a short walk away.',w:'Pool shared with 6 villas. ₹600 per meal if the caretaker cooks lunch or dinner.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'50867469'},
-  {id:'sun',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1629467965589577535/original/18fd5c68-2253-4386-952b-49f4ae8c6d37.jpeg?im_w=720',n:'Sunset by Red Ginger, 3BHK villa',a:'Varca',p:64648,u:'27–30 Dec, 3 nights, all charges',d:'Rated 4.64 from 42 reviews. Pool-facing duplex, 3 king beds, 3.5 bathrooms, AC. Varca beach about 3 minutes by car, gated society with security.',w:'Pool is shared. Parking for only 1 car.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'1629467965589577535'},
-  {id:'bel',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1724638745268442746/original/eea42f8c-d39f-49c9-a991-317a7e35eefe.jpeg?im_w=720',n:'Villa Bella Vista, 3BHK with own pool',a:'Dabolim',p:74904,u:'27–30 Dec, 3 nights, all charges',d:'Rated 4.85, superhost. Small private plunge pool upstairs, 3 king bedrooms with AC and own bathrooms, daily cleaning, 2 parking spots, free cancellation. Bogmalo beach 10 minutes away.',w:'Only 13 reviews so far. ₹3,000 deposit, ID and an online check-in form a day before. Some plane noise in the daytime.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'1724638745268442746'}]},
- {id:'north',c:'#ff5a5f',ic:'home',t:'North Goa stay',sub:'30 Dec–2 Jan, 3 nights',one:1,intro:'New Year nights are expensive, but these still fit the budget.',items:[
-  {id:'can',img:'https://a0.muscache.com/im/pictures/78febbb2-e7a4-4982-9ad5-3ebfa3e581a1.jpg?im_w=720',n:'3 bedroom duplex',a:'Candolim',p:49506,u:'3 nights, all charges',d:'King bed, AC and private bathroom in every room. Private terrace for sunsets. Rating 4.83 (63 reviews), superhost. Baga is 10-15 minutes away.',w:'₹500 for check-in after 8 PM. A lady with 2 dogs lives downstairs.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'823619069770688654'},
-  {id:'cal',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1262075950157732781/original/db1a5af0-52c7-4132-a6bc-d57aaab7ccd1.jpeg?im_w=720',n:'3 bedroom flat',a:'Calangute',p:46500,u:'3 nights, all charges',d:'Rating 4.88 (33), beach is a 10-minute walk, inverter backup. Partial refund if you cancel before 23 Dec.',w:'One room has no AC. No loud music after 10 PM. Paid parking in an outside lot.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1262075950157732781'}]},
+ {id:'south',c:'#0e7470',ic:'home',t:'South Goa stay',sub:'27–30 Dec, 3 nights',one:1,sl:1,intro:'Your budget: ₹25–30k for 3 nights, ₹45k at most. These 6 are the best I found in that range, cheapest first. Prices are the full Airbnb total for 27–30 Dec, 6 guests, checked on each listing on 18 Dec. Only 3 good ones come under ₹30k. Swipe to see the next one.',items:[
+  {id:'aro',img:'https://a0.muscache.com/im/pictures/185c168b-85a2-4ac6-a0ed-2ce2347b8c9a.jpg?im_w=720',n:'2 bedroom flat near the beach',a:'Arossim',p:23104,u:'27–30 Dec, 3 nights, all charges',d:'Rated 4.39 from 23 reviews. 2 bedrooms with 4 single beds, a sofa bed in the living room, 2 bathrooms. Cheapest one.',w:'Only one bedroom has AC. 2nd floor, no lift, no power backup. ₹5,000 cash deposit (you get it back) and ₹1,000 a day if you want cleaning.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'53851485'},
+  {id:'bog',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1052193533580309041/original/1307f870-5ee1-427a-9ea6-84554f759c79.jpeg?im_w=720',n:'Beach view flat, 2 bedrooms',a:'Bogmalo',p:29265,u:'27–30 Dec, 3 nights, all charges',d:'Rated 4.52 from 65 reviews. Right on Hollant beach, balcony with sea view, AC in both bedrooms. Free cancellation.',w:'Only 1 bathroom for 6 people. 2 people sleep on floor mattresses. Stairs only. Airbnb says guests rate it lower than most.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'1052193533580309041'},
+  {id:'gan',img:'https://a0.muscache.com/im/pictures/9438a022-03d6-4d86-bbf7-16de009ac26b.jpg?im_w=720',n:'2 AC rooms for 6 guests',a:'Gandaulim, near Colva',p:29400,u:'27–30 Dec, 3 nights, all charges',d:'Rated 4.76 from 25 reviews. 2 bedrooms, each with AC, a queen bed and a kitchenette, plus a sofa bed. 2 bathrooms. Best value under ₹30k.',w:'The two rooms are separate units. Betalbatim beach is about a 20-minute walk. Cleaning costs ₹150 a day extra.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'27536914'},
+    {id:'chb',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1527213917899114193/original/1939b337-74eb-4f53-8dd2-8a686f5891bb.jpeg?im_w=720',n:'Cherry Blossom Hideaway, 3BHK flat',a:'Dabolim',p:31252,u:'27–30 Dec, 3 nights, all charges',d:'Rated 4.9 from 67 reviews, Guest favorite, superhost. 3 bedrooms with AC, big society pool with slides, gym and clubhouse. Best quality for the money, with a host discount (was ₹44,016).',w:'Pool is shared and open 7 AM to 8 PM. 2 bathrooms for 6 people. About 5 minutes from the airport, so you hear some planes.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'1527213917899114193'},
+  {id:'iri',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1564999447336397409/original/12d15ee0-122a-478d-adbf-32b8a67a0b2f.jpeg?im_w=720',n:'Iris Pumila, 3BHK in Adora De Goa',a:'Dabolim',p:40600,u:'27–30 Dec, 3 nights, all charges',d:'Rated 4.89 from 19 reviews. 3 bedrooms with double beds, sofa bed, 2 bathrooms. Society pool, gym and games room.',w:'Only 19 reviews. Near the airport, beaches are 10–20 minutes by car. Everyone shows a government ID at the gate. Pool closed on Mondays.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'1564999447336397409'},
+  {id:'ben',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6NDE3OTY2OTU%3D/original/67e15276-d91e-41e5-a9c9-f8bc180bf8c8.jpeg?im_w=720',n:'Beachside 2BHK',a:'Benaulim',p:44769,u:'27–30 Dec, 3 nights, all charges',d:'Rated 4.48 from 50 reviews, superhost. About 400 m to Benaulim beach. 2 bedrooms (3 queen beds) and 2 sofa beds, 2 bathrooms, lift, power backup. Free cancellation.',w:'Close to your ₹45k limit.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'41796695'}]},
+ {id:'seat',c:'#0e7470',ic:'food',t:'South Goa: where to eat',sub:'27–30 Dec',info:1,sl:1,maps:1,intro:'Goan food and seafood near Colva, Benaulim and Palolem. Ticking one doesn’t change the total, because meals come from the daily food budget further down. Cost for two is from District, checked 18 Dec.',items:[
+  {id:'kaib',n:'Kai Bore',a:'Benaulim',p:0,cf:'₹1,200',d:'Goan and continental. Rated 4.4.',s:'ok',sn:'District, 18 Dec'},
+  {id:'folg',n:'Folga Kitchen + Bar',a:'Colva',p:0,cf:'₹1,400',d:'Goan and North Indian, close to the stays near Colva. Rated 4.3.',s:'ok',sn:'District, 18 Dec'},
+  {id:'babs',n:'Bab’s Hideout',a:'Benaulim',p:0,cf:'₹1,500',d:'Goan and continental. Rated 4.2.',s:'ok',sn:'District, 18 Dec'},
+  {id:'camr',n:'The Camron',a:'Majorda',p:0,cf:'₹1,500',d:'Goan and North Indian. Rated 4.5.',s:'ok',sn:'District, 18 Dec'},
+  {id:'joec',n:'Joecons Beach Shack',a:'Benaulim beach',p:0,cf:'₹1,800',d:'Seafood shack on the sand, good for a sunset dinner. Rated 4.4.',s:'ok',sn:'District, 18 Dec'},
+  {id:'ouzo',n:'Ouzo Delmar, beach BBQ',a:'Varca beach',p:0,cf:'₹2,000',d:'Bar and BBQ on the beach. Rated 4.4.',s:'ok',sn:'District, 18 Dec'},
+  {id:'sdec',n:'The Southern Deck',a:'Benaulim beach',p:0,cf:'₹2,200',d:'Beach bar and bistro, Goan and Asian. Rated 4.4.',s:'ok',sn:'District, 18 Dec'},
+  {id:'jhin',n:'La Jhinga',a:'Canacona, near Palolem',p:0,cf:'₹1,200',d:'For lunch or dinner on the Palolem day, 28 Dec. Rated 4.4.',s:'ok',sn:'District, 18 Dec'}]},
+ {id:'scafe',c:'#e34b8c',ic:'cup',t:'South Goa: Instagram-worthy cafes',sub:'one a day, 27–29 Dec',sl:1,maps:1,intro:'One cafe visit each South Goa day: 3 are ticked, one per day, near where that day’s plan goes. Prices are for 6 people. Swap any of them.',items:[
+    {id:'monp',day:'27 Dec',n:'Mon Petit Frere',a:'Colva',p:3000,u:'1 visit',d:'Small bakery in Colva, coffee and cake after the long drive.',s:'est',sn:'estimate ~₹1,000 for two',w:'Price is a guess. Listed in an Oct 2026 Goa cafe guide; check it’s open on Google Maps.'},
+  {id:'mill',day:'28 Dec',n:'The Mill',a:'Palolem',p:3000,u:'1 visit',d:'Cafe inside an old rice mill that was restored, near the beach. Heritage look, very good for photos.',s:'est',sn:'estimate ~₹1,000 for two',w:'Price is a guess. Listed in an Oct 2026 Goa cafe guide; check it’s open on Google Maps.'},
+  {id:'pas',day:'29 Dec',n:'PAS Specialty Coffee',a:'Agonda',p:3300,u:'1 visit',d:'Specialty coffee, rated 4.5. About 1.5 hours from Kulem, so go after Dudhsagar if you head south.',s:'ok',sn:'District: ₹1,100 for two'},
+  {id:'carp',n:'Carpe Diem',a:'Majorda',p:3000,u:'1 visit',d:'Cafe with an art gallery inside. Close to the stays near Colva.',s:'est',sn:'estimate ~₹1,000 for two',w:'Price is a guess. Listed in an Oct 2026 Goa cafe guide; check it’s open on Google Maps.'},
+  {id:'tato',n:'Cafe Tato',a:'Margao',p:1200,u:'1 visit',d:'Serving Margao since 1913. Old-style Goan snacks, very cheap.',s:'est',sn:'estimate ~₹400 for two',w:'Price is a guess. Listed in an Oct 2026 Goa cafe guide; check it’s open on Google Maps.'},
+  {id:'nire',n:'Nireas Healthy Haven',a:'Palolem',p:3000,u:'1 visit',d:'Green, plant-filled cafe with vegan options.',s:'est',sn:'estimate ~₹1,000 for two',w:'From an older list (2022). Check it’s open on Google Maps.'},
+    {id:'kanv',n:'Kanvas',a:'Palolem',p:3000,u:'1 visit',d:'Arty feel, on the Palolem day.',s:'est',sn:'estimate ~₹1,000 for two',w:'From an older article (2024). Check Google Maps that it is still open.'},
+    {id:'mand',n:'Mandala',a:'Agonda',p:3000,u:'1 visit',d:'Simple, cheap, home-style food. About 1.5 hours from Kulem, so go after Dudhsagar if you head south.',s:'est',sn:'estimate ~₹1,000 for two',w:'From an older article (2024). Check that it is still open.'}]},
+ {id:'ssee',c:'#0e7470',ic:'pin',t:'South Goa: places to visit',sub:'27–30 Dec',sl:1,maps:1,intro:'Paid ones are priced for 6 people. You can tick the free places too; the total won’t change.',items:[
+    {id:'dudh',n:'Dudhsagar waterfall, jeep safari',a:'from Kulem',p:3300,u:'6 people',d:'₹527 jeep + ₹20 entry per person. Half a day. 29 Dec.',s:'ok',sn:'TravelTriangle, Nov 2026',w:'₹300 extra if you bring a camera.'},
+    {id:'butt',n:'Butterfly Beach by boat',a:'from Palolem',p:9000,u:'6 people',d:'A small hidden beach; the boat ride makes great videos. 28 Dec.',s:'ok',sn:'Trip101: ~₹1,500 per person',w:'The price isn’t fixed, bargain with the boatmen.'},
+    {id:'cabo',n:'Cabo de Rama fort at sunset',a:'South',p:0,u:'free',d:'High cliff over the sea. Best photos at sunset.'},
+    {id:'pal',n:'Palolem beach',a:'South',p:0,u:'free',d:'Coconut trees and colourful huts, nice for a morning walk.'},
+    {id:'cola',n:'Cola beach',a:'South',p:0,u:'free',d:'A blue freshwater lagoon right next to the sea, great for couple photos.'},
+  {id:'agon',n:'Agonda beach',a:'South',p:0,u:'free',d:'Wide, quiet beach with few people. Easy to add on the 29 Dec cafe trip.'},
+  {id:'colv',n:'Colva or Benaulim sunset',a:'near the stay',p:0,u:'free',d:'The closest beaches to Gandaulim. Easy evening walk on 27 Dec after the drive.'}]},
+ {id:'north',c:'#ff5a5f',ic:'home',t:'North Goa stay',sub:'30 Dec–2 Jan, 3 nights',one:1,sl:1,intro:'Your budget: ₹50k for 3 nights. All 6 are under that, rated 4.8 or more, close to Calangute, Baga and Anjuna for the parties. Full Airbnb total for 6 guests, checked 18 Dec. Cheapest first. New Year prices move fast, so book soon if you like one.',items:[
+  {id:'clg',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-U3RheVN1cHBseUxpc3Rpbmc6OTkyNzc0NTc2ODk5MDExNzQw/original/fae173e2-d705-4ccd-add8-e196bbe3eee5.jpeg?im_w=720',n:'Pool view 2BHK, ground floor',a:'Calangute',p:37710,u:'30 Dec–2 Jan, 3 nights, all charges',d:'Rated 4.86 from 118 reviews, superhost. King + queen bed in one room, queen in the other, 2 bathrooms. Calangute and Baga beach 1 km, market road 200 m. Free cancellation.',w:'Two couples share the big bedroom. Pool open 9 AM to 6 PM. Car parking is outside, about ₹200 a day.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'992774576899011740'},
+  {id:'cnd',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-46118690/original/d84d6239-41fc-43e4-85b0-60cbbb20f6ed.jpeg?im_w=720',n:'2BHK facing the pool',a:'Candolim',p:39222,u:'30 Dec–2 Jan, 3 nights, all charges',d:'Rated 4.9 from 151 reviews, superhost, Guest favorite. AC in both bedrooms and the living room, 2 bathrooms, lift, free parking, power backup. Beach is a 10-minute walk. Free cancellation.',w:'Third couple sleeps on the living room sofa bed. Pool open 10 AM to 6 PM.',s:'ok',sn:'Airbnb listing, 18 Dec',l:AIR+'46118690'},
+  {id:'arp',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1594835346114856249/original/bdfcbb30-65a3-4716-8586-6d634c82e3bb.jpeg?im_w=720',n:'Cozy 2BHK with pool and projector',a:'Arpora, near Baga',p:44400,u:'30 Dec–2 Jan, 3 nights, all charges',d:'Rated 4.95 from 57 reviews. 2 bedrooms, 3 beds, 2 bathrooms, shared pool, a projector for movie nights. Close to Baga.',w:'Price from Airbnb search on 18 Dec; open the listing to confirm. With 3 beds, one couple shares a room or uses the sofa.',s:'ok',sn:'Airbnb search, 18 Dec',l:AIR+'1594835346114856249'},
+    {id:'cal',img:'https://a0.muscache.com/im/pictures/hosting/Hosting-1262075950157732781/original/db1a5af0-52c7-4132-a6bc-d57aaab7ccd1.jpeg?im_w=720',n:'3 bedroom flat',a:'Calangute',p:46500,u:'3 nights, all charges',d:'Rating 4.88 (33), beach is a 10-minute walk, inverter backup. Partial refund if you cancel before 23 Dec.',w:'One room has no AC. No loud music after 10 PM. Paid parking in an outside lot.',s:'ok',sn:'Airbnb search, 18 Dec',l:AIR+'1262075950157732781'},
+  {id:'anj',img:'',n:'Bright 2BHK with pool',a:'Anjuna',p:48703,u:'30 Dec–2 Jan, 3 nights, all charges',d:'Rated 4.96 from 155 reviews. 2 bedrooms, 3 beds, 2 bathrooms, pool, close to Anjuna and Vagator parties.',w:'Price from Airbnb search on 18 Dec; open the listing to confirm. With 3 beds, one couple shares a room or uses the sofa.',s:'ok',sn:'Airbnb search, 18 Dec',l:AIR+'740441575303617585'},
+    {id:'can',img:'https://a0.muscache.com/im/pictures/78febbb2-e7a4-4982-9ad5-3ebfa3e581a1.jpg?im_w=720',n:'3 bedroom duplex',a:'Candolim',p:49506,u:'3 nights, all charges',d:'King bed, AC and private bathroom in every room. Private terrace for sunsets. Rating 4.83 (63 reviews), superhost. Baga is 10-15 minutes away.',w:'₹500 for check-in after 8 PM. A lady with 2 dogs lives downstairs.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'823619069770688654'}]},
+ {id:'neat',c:'#ff5a5f',ic:'food',t:'North Goa: where to eat',sub:'30 Dec–2 Jan',info:1,sl:1,maps:1,intro:'Good Goan food. Most are in Panjim, so they fit lunch or dinner on 30 Dec on the way north. Ticking one doesn’t change the total. Cost for two from District, checked 18 Dec.',items:[
+  {id:'bshe',n:'The Black Sheep Bistro',a:'Panjim',p:0,cf:'₹1,300',d:'Rated 4.9. Goan and modern food.',s:'ok',sn:'District, 18 Dec'},
+  {id:'2pin',n:'2 Pints Brewing Taproom',a:'Panjim',p:0,cf:'₹2,000',d:'Rated 4.8. Goan and Portuguese food with craft beer.',s:'ok',sn:'District, 18 Dec'},
+  {id:'groo',n:'The Goan Room',a:'Panjim',p:0,cf:'₹1,400',d:'Rated 4.4. Goan and North Indian.',s:'ok',sn:'District, 18 Dec'},
+  {id:'seap',n:'Sea Pebbles',a:'Panjim',p:0,cf:'₹1,700',d:'Rated 4.4. Goan seafood.',s:'ok',sn:'District, 18 Dec'},
+  {id:'ocoq',n:'O Coqueiro',a:'Porvorim',p:0,cf:'₹1,500',d:'Rated 4.3. Old Goan restaurant on the road to Calangute and Candolim.',s:'ok',sn:'District, 18 Dec'},
+  {id:'aang',n:'Aangan',a:'Panjim',p:0,cf:'₹1,500',d:'Rated 4.2. Goan and North Indian.',s:'ok',sn:'District, 18 Dec'}]},
+ {id:'ncafe',c:'#e34b8c',ic:'cup',t:'North Goa: Instagram-worthy cafes',sub:'one a day, 30 Dec–1 Jan',sl:1,maps:1,intro:'One cafe visit each North Goa day: 3 are ticked. Prices are for 6 people.',items:[
+    {id:'alfr',day:'30 Dec',n:'Cafe Al Fresco',a:'Panjim',p:2850,u:'1 visit',d:'Blue-and-white theme, go after Fontainhas on the way north.',s:'ok',sn:'District: ₹950 for two'},
+    {id:'moji',day:'31 Dec',n:'Mojigao',a:'Assagao',p:2850,u:'1 visit',d:'Greenery, wooden interiors, hanging lights. Good for the late brunch on 31 Dec.',s:'ok',sn:'District: ₹950 for two'},
+    {id:'artj',day:'1 Jan',n:'Artjuna',a:'Anjuna',p:5400,u:'1 visit',d:'Boho, arty feel. On the way to the Vagator sunset.',s:'ok',sn:'District: ₹1,800 for two'},
+    {id:'neig',n:'Neighbors',a:'Assagao',p:8100,u:'1 visit',d:'Open seating, colourful corners.',s:'ok',sn:'District: ₹2,700 for two'},
+    {id:'baba',n:'Baba Au Rhum 2.0',a:'Vagator',p:10500,u:'1 visit',d:'Pool view, glass-roof entrance.',s:'ok',sn:'District: ₹3,500 for two'},
+    {id:'coti',n:'Cafe Cotinga',a:'Anjuna',p:5400,u:'1 visit',d:'Natural light, simple and pretty.',s:'ok',sn:'District: ₹1,800 for two'},
+    {id:'hide',n:'Hideaway',a:'Vagator',p:3300,u:'1 visit',d:'Low lights, a cafe-bar evening after a Vagator or Chapora sunset.',s:'ok',sn:'District: ₹1,100 for two'}]},
+ {id:'nsee',c:'#ff5a5f',ic:'pin',t:'North Goa: places to visit',sub:'30 Dec–2 Jan',sl:1,maps:1,intro:'Paid ones are priced for 6 people. You can tick the free places too; the total won’t change.',items:[
+    {id:'crui',n:'Mandovi sunset cruise',a:'Panjim',p:1800,u:'6 people, 1 hour',d:'Around 5-6 PM on 30 Dec, on the way north.',s:'ok',sn:'Trawell: ₹300 per person',w:'On weekends you may wait 1-2 hours.'},
+    {id:'scoo',n:'3 scooters in North Goa',a:'Candolim',p:6000,u:'3 days',d:'No parking stress, leave the car at the stay. Only rent ones with a yellow-and-black number plate; helmets are a must.',s:'est',sn:'estimate'},
+    {id:'font',n:'Fontainhas colourful lanes',a:'Panjim',p:0,u:'free',d:'Best spot for reels. Fewer people between 8 and 10 AM.'},
+    {id:'basi',n:'Basilica of Bom Jesus',a:'Old Goa',p:0,u:'free',d:'Old church; check the photo rules there.'},
+    {id:'chap',n:'Chapora fort',a:'North',p:0,u:'free',d:'The “Dil Chahta Hai” fort, with a view of Vagator beach.'},
+    {id:'agua',n:'Fort Aguada and lighthouse',a:'near Candolim',p:0,u:'free',d:'10 minutes from Candolim. Afternoon of 1 Jan.'},
+    {id:'vaga',n:'Vagator red cliffs',a:'North',p:0,u:'free',d:'At sunset, 1 Jan.'}]},
  {id:'food',c:'#e08a00',ic:'food',t:'Food and drinks in Goa',sub:'28 Dec–1 Jan, 5 days, 6 people',one:1,intro:'Everyday meals in Goa: breakfast, lunch, dinner, beach shacks. The 4 driving days are counted above, and the daily cafe visit is counted below.',items:[
-  {id:'f7',n:'Light',p:21000,u:'₹700 per person per day',d:'Breakfast at the stay, a local thali once a day, sometimes a BBQ at home.',s:'est',sn:'estimate'},
-  {id:'f10',n:'Normal',p:30000,u:'₹1,000 per person per day',d:'The budget from the plan doc. Dinner at shacks, a good meal now and then.',s:'est',sn:'estimate'},
-  {id:'f15',n:'Treat yourselves',p:45000,u:'₹1,500 per person per day',d:'A nice place every day, with drinks.',s:'est',sn:'estimate'}]},
- {id:'cafe',c:'#e34b8c',ic:'cup',t:'Instagram-worthy cafes',sub:'one a day, 27 Dec–1 Jan',intro:'One cafe visit every day in Goa: 6 visits are already ticked, one for each day, near where that day’s plan takes you. The price is for one visit by 6 people (cost for two × 3). Swap any for another cafe here.',items:[
-  {id:'moji',day:'31 Dec',n:'Mojigao',a:'Assagao',p:2850,u:'1 visit',d:'Greenery, wooden interiors, hanging lights. Good for the late brunch on 31 Dec.',s:'ok',sn:'District: ₹950 for two'},
-  {id:'neig',n:'Neighbors',a:'Assagao',p:8100,u:'1 visit',d:'Open seating, colourful corners.',s:'ok',sn:'District: ₹2,700 for two'},
-  {id:'baba',n:'Baba Au Rhum 2.0',a:'Vagator',p:10500,u:'1 visit',d:'Pool view, glass-roof entrance.',s:'ok',sn:'District: ₹3,500 for two'},
-  {id:'artj',day:'1 Jan',n:'Artjuna',a:'Anjuna',p:5400,u:'1 visit',d:'Boho, arty feel. On the way to the Vagator sunset.',s:'ok',sn:'District: ₹1,800 for two'},
-  {id:'coti',n:'Cafe Cotinga',a:'Anjuna',p:5400,u:'1 visit',d:'Natural light, simple and pretty.',s:'ok',sn:'District: ₹1,800 for two'},
-  {id:'hide',n:'Hideaway',a:'Vagator',p:3300,u:'1 visit',d:'Low lights, a cafe-bar evening after a Vagator or Chapora sunset.',s:'ok',sn:'District: ₹1,100 for two'},
-  {id:'alfr',day:'30 Dec',n:'Cafe Al Fresco',a:'Panjim',p:2850,u:'1 visit',d:'Blue-and-white theme, go after Fontainhas on the way north.',s:'ok',sn:'District: ₹950 for two'},
-  {id:'kanv',day:'28 Dec',n:'Kanvas',a:'Palolem',p:3000,u:'1 visit',d:'Arty feel, on the Palolem day.',s:'est',sn:'estimate ~₹1,000 for two',w:'From an older article (2024). Check Google Maps that it is still open.'},
-  {id:'mand',day:'29 Dec',n:'Mandala',a:'Agonda',p:3000,u:'1 visit',d:'Simple, cheap, home-style food. About 1.5 hours from Kulem, so go after Dudhsagar if you head south.',s:'est',sn:'estimate ~₹1,000 for two',w:'From an older article (2024). Check that it is still open.'},
-  {id:'monp',day:'27 Dec',n:'Mon Petit Frere',a:'Colva',p:3000,u:'1 visit',d:'Small bakery in Colva, coffee and cake after the long drive.',s:'est',sn:'estimate ~₹1,000 for two',w:'From an older article (2024). Check that it is still open.'}]},
- {id:'act',c:'#0e7470',ic:'pin',t:'Sightseeing and activities',intro:'Paid ones are priced for 6 people. You can tick the free places too; the total won’t change.',items:[
-  {id:'dudh',n:'Dudhsagar waterfall, jeep safari',a:'from Kulem',p:3300,u:'6 people',d:'₹527 jeep + ₹20 entry per person. Half a day. 29 Dec.',s:'ok',sn:'TravelTriangle, Nov 2026',w:'₹300 extra if you bring a camera.'},
-  {id:'butt',n:'Butterfly Beach by boat',a:'from Palolem',p:9000,u:'6 people',d:'A small hidden beach; the boat ride makes great videos. 28 Dec.',s:'ok',sn:'Trip101: ~₹1,500 per person',w:'The price isn’t fixed, bargain with the boatmen.'},
-  {id:'crui',n:'Mandovi sunset cruise',a:'Panjim',p:1800,u:'6 people, 1 hour',d:'Around 5-6 PM on 30 Dec, on the way north.',s:'ok',sn:'Trawell: ₹300 per person',w:'On weekends you may wait 1-2 hours.'},
-  {id:'scoo',n:'3 scooters in North Goa',a:'Candolim',p:6000,u:'3 days',d:'No parking stress, leave the car at the stay. Only rent ones with a yellow-and-black number plate; helmets are a must.',s:'est',sn:'estimate'},
-  {id:'cabo',n:'Cabo de Rama fort at sunset',a:'South',p:0,u:'free',d:'High cliff over the sea. Best photos at sunset.'},
-  {id:'pal',n:'Palolem beach',a:'South',p:0,u:'free',d:'Coconut trees and colourful huts, nice for a morning walk.'},
-  {id:'cola',n:'Cola beach',a:'South',p:0,u:'free',d:'A blue freshwater lagoon right next to the sea, great for couple photos.'},
-  {id:'font',n:'Fontainhas colourful lanes',a:'Panjim',p:0,u:'free',d:'Best spot for reels. Fewer people between 8 and 10 AM.'},
-  {id:'basi',n:'Basilica of Bom Jesus',a:'Old Goa',p:0,u:'free',d:'Old church; check the photo rules there.'},
-  {id:'chap',n:'Chapora fort',a:'North',p:0,u:'free',d:'The “Dil Chahta Hai” fort, with a view of Vagator beach.'},
-  {id:'agua',n:'Fort Aguada and lighthouse',a:'near Candolim',p:0,u:'free',d:'10 minutes from Candolim. Afternoon of 1 Jan.'},
-  {id:'vaga',n:'Vagator red cliffs',a:'North',p:0,u:'free',d:'At sunset, 1 Jan.'}]},
+    {id:'f7',n:'Light',p:21000,u:'₹700 per person per day',d:'Breakfast at the stay, a local thali once a day, sometimes a BBQ at home.',s:'est',sn:'estimate'},
+    {id:'f10',n:'Normal',p:30000,u:'₹1,000 per person per day',d:'The budget from the plan doc. Dinner at shacks, a good meal now and then.',s:'est',sn:'estimate'},
+    {id:'f15',n:'Treat yourselves',p:45000,u:'₹1,500 per person per day',d:'A nice place every day, with drinks.',s:'est',sn:'estimate'}]},
  {id:'nye',c:'#c2306a',ic:'star',t:'New Year’s Eve party',sub:'31 Dec',one:1,intro:'Prices are for 6 people. Where the website didn’t say if the price is per person or per couple, it’s counted per person (the higher one).',items:[
   {id:'hill',n:'Hilltop, Santa After Dark',a:'Vagator',p:7794,u:'₹1,299 × 6',d:'Cheapest, trance/techno vibe. 25-30 minutes from Candolim.',s:'ok',sn:'itsgoa, 6 Dec'},
   {id:'chpr',n:'Chapora Reloaded',a:'Chapora',p:6000,u:'couple ₹2,000 × 3',d:'8 PM to 6:30 AM, psytrance, LED dancers.',s:'ok',sn:'itsgoa, 6 Dec',w:'Early bird price, it may go up later.'},
@@ -396,12 +444,12 @@ const G=[
   {id:'taxi',n:'Taxi on the night of 31 Dec',p:3000,u:'there and back',d:'Don’t drive that night: traffic jams and police checks. Book a taxi or GoaMiles in advance.',s:'est',sn:'estimate'},
   {id:'home',n:'HOME Music Festival',a:'Vagator',p:23994,u:'₹3,999 × 6',d:'29 Dec Arijit Singh, 30 Dec Karan Aujla, 1-10 PM.',s:'ok',sn:'itsgoa, 6 Dec'}]}
 ];
-const DEF=['suv','pune1','pune2','rd1','rd2','chb','can','f10','monp','kanv','mand','alfr','moji','artj','dudh','crui','scoo','cabo','pal','font','chap','agua','hill','taxi'];
+const DEF=['suv','pune1','pune2','rd1','rd2','gan','clg','f10','monp','mill','pas','alfr','moji','artj','dudh','crui','scoo','cabo','pal','font','chap','agua','hill','taxi'];
 const DAYS=[
  ['26','Dec','Sat','r','Leave Indore at 5 AM. Via Dhule and Nashik, reach Pune by evening (~570 km). Sleep early.'],
  ['27','Dec','Sun','s','Leave Pune at 5 AM and cross the ghats in daylight. Check in to South Goa by 2-3 PM. Coffee at Mon Petit Frere in Colva, sunset at Bogmalo or Utorda beach, dinner at a shack.'],
- ['28','Dec','Mon','s','Palolem beach, then a boat to Butterfly Beach. Sunset from Cabo de Rama fort. Cafe stop at Kanvas in Palolem. Dinner in Agonda or Palolem.'],
- ['29','Dec','Tue','s','Early morning Dudhsagar (jeep from Kulem). Cafe Mandala in Agonda on the way back, or a BBQ night at the stay.'],
+ ['28','Dec','Mon','s','Palolem beach, then a boat to Butterfly Beach. Sunset from Cabo de Rama fort. Cafe stop at The Mill in Palolem. Dinner in Agonda or Palolem.'],
+ ['29','Dec','Tue','s','Early morning Dudhsagar (jeep from Kulem). PAS Specialty Coffee in Agonda on the way back, or a BBQ night at the stay.'],
  ['30','Dec','Wed','n','Check out in the morning. Old Goa churches, the Fontainhas lanes and Cafe Al Fresco in Panjim, Mandovi sunset cruise, then check in to North Goa (30 minutes away).'],
  ['31','Dec','Thu','n','Rest till afternoon, late brunch at Mojigao in Assagao. Get ready by 6 PM, then the New Year party (by taxi).'],
  ['1','Jan','Fri','n','Sleep in. Fort Aguada and Sinquerim beach. Artjuna cafe in Anjuna, then Chapora fort and the Vagator sunset, last dinner, packing.'],
@@ -409,7 +457,7 @@ const DAYS=[
  ['3','Jan','Sun','r','Leave Pune early, reach Indore by evening.']];
 const REG={r:['On the road','#8fc1ff'],s:['South Goa','#7fe0c9'],n:['North Goa','#ffadb0']};
 const BUDGET=100000;
-const KEY='goa-trip-picks-v3';
+const KEY='goa-trip-picks-v4';
 const $=i=>document.getElementById(i);
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -423,22 +471,24 @@ const card=(g,it)=>`<div class="card" id="c-${it.id}">
   <span>${it.day?`<span class="dy">${esc(it.day)}</span>`:''}<span class="nm">${esc(it.n)}</span>${it.a?`<span class="ar">${svg('pin')}${esc(it.a)}</span>`:''}</span>
   <span class="tick">${TICK}</span>
  </button>
- <div class="pr">${it.p?inr(it.p):'Free'}<small>${esc(it.u||'')}</small></div>
+ <div class="pr">${it.cf?esc(it.cf)+'<small>for two, from your food budget</small>':(it.p?inr(it.p):'Free')+'<small>'+esc(it.u||'')+'</small>'}</div>
  <p class="ds">${esc(it.d||'')}</p>
  ${it.w?`<p class="warn">${esc(it.w)}</p>`:''}
- ${it.s?`<div class="src"><span class="tag ${it.s}">${it.s==='ok'?'checked':'estimate'}</span>${esc(it.sn||'')}${it.l?` · <a href="${it.l}" target="_blank" rel="noopener">See today's price on Airbnb</a>`:''}</div>`:''}
+ ${(()=>{const lk=it.l?`<a href="${it.l}" target="_blank" rel="noopener">See today's price on Airbnb</a>`:g.maps?`<a href="${MAPS}${encodeURIComponent(it.n+', '+(it.a||'')+', Goa')}" target="_blank" rel="noopener">Open in Google Maps</a>`:'';
+  return it.s||lk?`<div class="src">${it.s?`<span class="tag ${it.s}">${it.s==='ok'?'checked':'estimate'}</span>${esc(it.sn||'')}`:''}${it.s&&lk?' · ':''}${lk}</div>`:''})()}
 </div>`;
 document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.parentNode&&t.parentNode.classList.contains('ph'))t.remove()},true);
 $('groups').innerHTML=G.map(g=>{
  const paid=g.items.filter(i=>i.p),free=g.items.filter(i=>!i.p);
  return `<section class="grp" id="${g.id}" style="--c:${g.c}">
- <div class="gh"><span class="sw">${svg(g.ic)}</span><div><h2>${esc(g.t)}</h2><span class="rule">${g.sub?esc(g.sub)+' · ':''}${g.one?'Pick one, or none':'Pick as many as you like'}</span></div><span class="gsum" id="s-${g.id}">₹0</span></div>
+ <div class="gh"><span class="sw">${svg(g.ic)}</span><div><h2>${esc(g.t)}</h2><span class="rule">${g.sub?esc(g.sub)+' · ':''}${g.info?'Tick the ones you want to try':g.one?'Pick one, or none':'Pick as many as you like'}</span></div>${g.info?'':`<span class="gsum" id="s-${g.id}">₹0</span>`}</div>
  <p class="intro">${esc(g.intro)}</p>
  <p class="empty">Nothing picked here.</p>
- <div class="cards">${paid.map(it=>card(g,it)).join('')}</div>
- ${free.length?`<p class="minih">Free places <span>· tick the ones you want to see</span></p><div class="mini">${free.map(it=>card(g,it)).join('')}</div>`:''}
+ ${g.sl?`<div class="slide"><div class="track" tabindex="0" role="group" aria-label="${esc(g.t)}: swipe or use the arrows to see more">${[...paid,...free].map(it=>card(g,it)).join('')}</div><div class="snav"><button type="button" class="sp" aria-label="Previous">${svg('prev')}</button><span class="dots" aria-hidden="true"></span><span class="cnt" aria-live="polite"></span><button type="button" class="sn" aria-label="Next">${svg('next')}</button></div></div>`
+ :`<div class="cards">${paid.map(it=>card(g,it)).join('')}</div>
+ ${free.length?`<p class="minih">Free places <span>· tick the ones you want to see</span></p><div class="mini">${free.map(it=>card(g,it)).join('')}</div>`:''}`}
  </section>`}).join('');
-const short={car:'Car',pune:'Pune',road:'Road food',south:'South stay',north:'North stay',food:'Goa food',cafe:'Cafes',act:'Sightseeing',nye:'NYE party',xtra:'Extras'};
+const short={car:'Car',pune:'Pune',road:'Road food',south:'South stay',seat:'South food',scafe:'South cafes',ssee:'South sights',north:'North stay',neat:'North food',ncafe:'North cafes',nsee:'North sights',food:'Goa food',nye:'NYE party',xtra:'Extras'};
 $('jump').innerHTML='<button type="button" id="mine" aria-pressed="false">Show only my picks</button>'+G.map(g=>`<a href="#${g.id}">${short[g.id]} <i id="n-${g.id}">0</i></a>`).join('')+'<a href="#plan">Day by day</a><a href="#hisaab">Breakdown</a>';
 $('days').innerHTML=DAYS.map(d=>`<li style="--k:${REG[d[3]][1]}"><div class="dt"><b>${d[0]}</b><span>${d[1]} · ${d[2]}</span></div><div><span class="rg">${REG[d[3]][0]}</span><p>${esc(d[4])}</p></div></li>`).join('');
 
@@ -449,9 +499,9 @@ function draw(){
   for(const it of g.items){const on=sel.has(it.id);if(on){s+=it.p;n++;k++;names.push(it.n)}
    $('c-'+it.id).classList.toggle('on',on);
    document.querySelector(`[data-i="${it.id}"]`).setAttribute('aria-pressed',on);}
-  tot+=s;$('s-'+g.id).textContent=inr(s);$('n-'+g.id).textContent=k;
+  tot+=s;if(!g.info)$('s-'+g.id).textContent=inr(s);$('n-'+g.id).textContent=k;
   $(g.id).classList.toggle('none',!k);
-  lines.push({g,s,names});
+  if(!g.info)lines.push({g,s,names});
  }
  const pc=tot/3,left=BUDGET-pc,pct=Math.round(pc/BUDGET*100);
  $('gT').textContent=$('pT').textContent=inr(tot);
@@ -475,16 +525,31 @@ $('groups').addEventListener('click',e=>{
  if(sel.has(id))sel.delete(id);else{if(g.one)g.items.forEach(it=>sel.delete(it.id));sel.add(id)}
  draw();
 });
-$('mine').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);document.body.classList.toggle('mine',on)};
+$('mine').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);document.body.classList.toggle('mine',on);slides.forEach(x=>x.refresh(true))};
 $('def').onclick=()=>{sel=new Set(DEF);draw();$('msg').textContent='Suggested plan is back.'};
 $('clr').onclick=()=>{sel=new Set();draw();$('msg').textContent='Cleared everything.'};
 $('copy').onclick=()=>{
  let tot=0;const out=['Goa trip 26 Dec-3 Jan, 6 people (3 couples)',''];
  for(const g of G){const its=g.items.filter(it=>sel.has(it.id));if(!its.length)continue;
-  const s=its.reduce((a,it)=>a+it.p,0);tot+=s;out.push(g.t+': '+inr(s));its.forEach(it=>out.push('  - '+it.n+(it.a?' ('+it.a+')':'')+': '+(it.p?inr(it.p):'free')));}
+  const s=its.reduce((a,it)=>a+it.p,0);tot+=s;out.push(g.t+': '+inr(s));its.forEach(it=>out.push('  - '+it.n+(it.a?' ('+it.a+')':'')+': '+(it.cf?it.cf+' for two':it.p?inr(it.p):'free')));}
  out.push('','Group total: '+inr(tot),'Per couple: '+inr(tot/3)+' (budget ₹1,00,000)','Per person: '+inr(tot/6),'','Stay prices checked on Airbnb on 18 Dec 2026, the rest are estimates. Nothing is booked.');
  navigator.clipboard.writeText(out.join('\n')).then(()=>{$('msg').textContent='Copied. Paste it in the WhatsApp group.'}).catch(()=>{$('msg').textContent='Couldn’t copy; this browser blocked it.'});
 };
+const raf=window.requestAnimationFrame?f=>requestAnimationFrame(f):f=>setTimeout(f,16);
+const slides=[...document.querySelectorAll('.slide')].map(el=>{
+ const tr=el.querySelector('.track'),dots=el.querySelector('.dots'),cnt=el.querySelector('.cnt'),pv=el.querySelector('.sp'),nx=el.querySelector('.sn');
+ let cards=[],cur=0;
+ const vis=()=>[...tr.children].filter(c=>getComputedStyle(c).display!=='none');
+ const at=()=>{const m=tr.scrollLeft+tr.clientWidth/2;let b=0,d=1e9;cards.forEach((c,i)=>{const x=Math.abs(c.offsetLeft+c.offsetWidth/2-m);if(x<d){d=x;b=i}});return b};
+ const paint=()=>{cur=at();cnt.textContent=cards.length?(cur+1)+' / '+cards.length:'';[...dots.children].forEach((d,i)=>d.classList.toggle('on',i===cur));pv.disabled=cur<=0;nx.disabled=cur>=cards.length-1;el.classList.toggle('one',cards.length<2)};
+ const go=(i,sm=true)=>{const c=cards[Math.max(0,Math.min(cards.length-1,i))];if(!c)return;const x=c.offsetLeft-(tr.clientWidth-c.offsetWidth)/2;if(tr.scrollTo)tr.scrollTo({left:x,behavior:sm?'smooth':'auto'});else tr.scrollLeft=x};
+ const refresh=reset=>{cards=vis();dots.innerHTML=cards.map(()=>'<i></i>').join('');if(reset)tr.scrollLeft=0;paint()};
+ let rq=0;tr.addEventListener('scroll',()=>{if(!rq)rq=raf(()=>{rq=0;paint()})},{passive:true});
+ pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
+ const toPick=()=>{refresh();const i=cards.findIndex(c=>c.classList.contains('on'));if(i>0)go(i,false);paint()};
+ return {refresh,toPick};
+});
+addEventListener('resize',()=>slides.forEach(x=>x.refresh()));
 const bar=$('bar');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{for(const x of es)bar.classList.toggle('hide',x.isIntersecting)});io.observe(document.querySelector('.pass'))}else bar.classList.remove('hide');
 const start=d=>{
@@ -492,6 +557,7 @@ const start=d=>{
  if(!s){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(r))s=r}catch(e){}}
  if(s){const ok=new Set(G.flatMap(g=>g.items.map(i=>i.id)));sel=new Set(s.filter(x=>ok.has(x)))}
  draw();
+ raf(()=>slides.forEach(x=>x.toPick()));
 };
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }

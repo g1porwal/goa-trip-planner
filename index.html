@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goa trip planner</title>
-<meta name="claude:search" content="A mobile-friendly Goa road trip planner for three couples, in simple English. Pick stays, cafes, activities, food level and a New Year's Eve party, and a live trip pass shows the cost per couple against the budget, with a ring gauge and a money breakdown. Designed like a Goa holiday poster: deep sea green, sunset coral, Fontainhas houses and palm trees, a road-trip route strip and a day-by-day timeline. Works like a trip budget calculator or itinerary cost estimator.">
+<meta name="claude:search" content="A mobile-friendly Goa road trip planner for three couples, in simple English. Pick stays, cafes, activities, food level and a New Year's Eve party, and a live trip pass shows the cost per couple against the budget, with a ring gauge and a money breakdown. Designed like a Goa holiday poster with upright rounded headings: deep sea green, sunset coral, Fontainhas houses and palm trees, a road-trip route strip and a day-by-day timeline. Works like a trip budget calculator or itinerary cost estimator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fffaf1,#061c1c);--ink:light-dark(#0d2b2a,#eef7f4);--mut:light-dark(#4b605e,#a6c0bc);
@@ -16,10 +16,10 @@
 --sun:#ffb703;--good:light-dark(#0b7a48,#57d595);--bad:light-dark(#c8303a,#ff8a8e);
 --sky1:light-dark(#ff7e5f,#2a1c4f);--sky2:light-dark(#ffc37d,#d65a73);--glow:light-dark(#fff0b8,#ffd3a1)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;font-style:normal;font-synthesis:none}
 html{scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
-h1,h2,h3,.disp{font-family:Shrikhand,"Outfit",cursive;font-weight:400;line-height:1.05;margin:0}
+h1,h2,h3,.disp{font-family:Fredoka,Outfit,system-ui,sans-serif;font-weight:700;font-style:normal;line-height:1.05;margin:0}
 a{color:var(--sea);font-weight:600}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
@@ -48,7 +48,7 @@ button{font:inherit;color:inherit}
 .ring.over .fl{stroke:#c8303a}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;font-weight:800}
 .pass .l{font-size:14px;font-weight:600;color:#55605c}
-.pass .v{font-family:Shrikhand,cursive;font-size:clamp(30px,5vw,40px);line-height:1.1}
+.pass .v{font-family:Fredoka,Outfit,sans-serif;font-weight:700;font-size:clamp(30px,5vw,40px);line-height:1.1}
 .pass .st{font-weight:700;font-size:16px}
 .ok{color:#0b7a48}.no{color:#c8303a}
 .three{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px dashed #e5d3b1;padding-top:12px;gap:8px}
@@ -82,7 +82,7 @@ section.grp{padding-top:clamp(28px,4vw,44px)}
 .sw svg{width:26px;height:26px}
 .gh h2{font-size:clamp(24px,3.6vw,32px)}
 .gh .rule{font-size:14px;color:var(--mut);font-weight:600;display:block;font-family:Outfit,sans-serif;margin-top:4px}
-.gsum{font-family:Shrikhand,cursive;font-size:clamp(20px,3vw,26px);color:var(--c);text-align:right;white-space:nowrap}
+.gsum{font-family:Fredoka,Outfit,sans-serif;font-weight:700;font-size:clamp(20px,3vw,26px);color:var(--c);text-align:right;white-space:nowrap}
 .intro{color:var(--mut);margin:6px 0 14px;max-width:62em;font-size:15.5px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
 .card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 16px 14px;display:flex;flex-direction:column;gap:7px;transition:border-color .15s,transform .15s,box-shadow .15s}
@@ -97,7 +97,7 @@ section.grp{padding-top:clamp(28px,4vw,44px)}
 .tick svg{width:16px;height:16px;opacity:0}
 .card.on .tick{background:var(--c);border-color:var(--c);color:#fff}
 .card.on .tick svg{opacity:1}
-.pr{font-family:Shrikhand,cursive;font-size:26px;line-height:1.1;color:var(--ink)}
+.pr{font-family:Fredoka,Outfit,sans-serif;font-weight:700;font-size:26px;line-height:1.1;color:var(--ink)}
 .pr small{font-family:Outfit,sans-serif;font-size:13.5px;color:var(--mut);font-weight:500;margin-left:6px}
 .ds{font-size:15px;line-height:1.45;margin:0}
 .warn{font-size:14px;color:var(--coralk);font-weight:600;margin:0;padding-left:10px;border-left:3px solid var(--coral)}
@@ -124,9 +124,9 @@ body.mine .grp.none .intro,body.mine .minih{display:none}
 .tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
 .tl li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 16px}
 .dt{text-align:center;border-radius:14px;background:var(--k);color:#0d2b2a;padding:6px 4px;align-self:start}
-.dt b{display:block;font-family:Shrikhand,cursive;font-size:24px;line-height:1.1}
+.dt b{display:block;font-family:Fredoka,Outfit,sans-serif;font-weight:700;font-size:24px;line-height:1.1}
 .dt span{font-size:13px;font-weight:700}
-.tl em{font-style:normal;font-size:13px;font-weight:700;color:var(--k)}
+.tl .rg{display:block;font-size:13px;font-weight:700;color:var(--k)}
 .tl p{margin:2px 0 0;font-size:15.5px;color:#eef7f4}
 
 /* breakdown */
@@ -136,7 +136,7 @@ body.mine .grp.none .intro,body.mine .minih{display:none}
 .big div:nth-child(2){background:var(--coral);border-color:var(--coral);color:#fff}
 .big div:nth-child(2) small{color:#ffe8e8}
 .big small{display:block;font-size:14px;color:var(--mut);font-weight:600}
-.big b{display:block;font-family:Shrikhand,cursive;font-weight:400;font-size:clamp(22px,4.5vw,36px);line-height:1.15}
+.big b{display:block;font-family:Fredoka,Outfit,sans-serif;font-weight:700;font-size:clamp(22px,4.5vw,36px);line-height:1.15}
 @media(max-width:560px){.big{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.big div:nth-child(2){grid-column:1/-1;order:-1}}
 .bars{display:grid;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
 .br{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:baseline}
@@ -158,7 +158,7 @@ footer p{margin:0 0 8px;max-width:70em}
 .bar.hide{transform:translateY(130%)}
 .bar .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--deep);color:#fff;border-radius:20px;padding:10px 16px 12px;box-shadow:0 12px 34px rgba(0,0,0,.3)}
 .bar .l{font-size:13px;color:#bfe0da;font-weight:600}
-.bar .v{font-family:Shrikhand,cursive;font-size:24px;line-height:1.1}
+.bar .v{font-family:Fredoka,Outfit,sans-serif;font-weight:700;font-size:24px;line-height:1.1}
 .bar .r{text-align:right}
 .bar .st{font-weight:700;font-size:14.5px;display:block}
 .bar .st.ok{color:#7ee0a9}.bar .st.no{color:#ff9a9d}
@@ -427,7 +427,7 @@ $('groups').innerHTML=G.map(g=>{
  </section>`}).join('');
 const short={car:'Car',pune:'Pune',south:'South stay',north:'North stay',food:'Food',cafe:'Cafes',act:'Sightseeing',nye:'NYE party',xtra:'Extras'};
 $('jump').innerHTML='<button type="button" id="mine" aria-pressed="false">Show only my picks</button>'+G.map(g=>`<a href="#${g.id}">${short[g.id]} <i id="n-${g.id}">0</i></a>`).join('')+'<a href="#plan">Day by day</a><a href="#hisaab">Breakdown</a>';
-$('days').innerHTML=DAYS.map(d=>`<li style="--k:${REG[d[3]][1]}"><div class="dt"><b>${d[0]}</b><span>${d[1]} · ${d[2]}</span></div><div><em>${REG[d[3]][0]}</em><p>${esc(d[4])}</p></div></li>`).join('');
+$('days').innerHTML=DAYS.map(d=>`<li style="--k:${REG[d[3]][1]}"><div class="dt"><b>${d[0]}</b><span>${d[1]} · ${d[2]}</span></div><div><span class="rg">${REG[d[3]][0]}</span><p>${esc(d[4])}</p></div></li>`).join('');
 
 function draw(){
  let tot=0,n=0;const lines=[];

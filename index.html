@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goa trip planner</title>
+<meta name="claude:search" content="A mobile-friendly Goa road trip planner for three couples, written in simple Hinglish. Pick stays, cafes, activities, food level and a New Year's Eve party, and a running total shows the cost for the group and per couple against a budget. Sunset-sea colours with an illustrated beach header, a day-by-day plan and a copyable summary. Works like a trip budget calculator or itinerary cost estimator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf3,#0c1d24);--ink:light-dark(#10282f,#eef6f5);--mut:light-dark(#4d6268,#a9bfc2);
+--sea:light-dark(#0b6b73,#2bb3b0);--sea2:light-dark(#d9f0ee,#12333a);--sun:#ff6a3d;--sun2:light-dark(#ffe1d4,#3d2219);
+--card:light-dark(#ffffff,#11282f);--line:light-dark(#e6dccd,#22434b);--good:light-dark(#0d7a45,#4fd18b);--bad:light-dark(#c4321a,#ff8a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{font-family:"Baloo 2","Nunito Sans",sans-serif;line-height:1.05;margin:0}
+a{color:var(--sea)}
+button{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}
+/* hero */
+.hero{background:linear-gradient(180deg,#ff8a4c 0%,#ff6a3d 38%,#e8456b 70%,#5b2a6e 100%);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:end;padding-top:28px}
+.hero h1{font-size:clamp(34px,7vw,54px);font-weight:800}
+.hero p{margin:10px 0 0;font-size:17px;max-width:34em;opacity:.95}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.facts span{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{margin-top:-6px}}
+nav.jump{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.jump .wrap{display:flex;gap:6px;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none}
+nav.jump a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:7px 12px;border-radius:999px;background:var(--sea2)}
+@media(max-width:900px){nav.jump{position:static}}
+.note{background:var(--sea2);border-radius:14px;padding:14px 16px;margin:22px 0 6px;font-size:15px}
+.note b{color:var(--sea)}
+section.grp{padding:26px 0 6px;border-bottom:1px solid var(--line)}
+.gh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 14px;margin-bottom:12px}
+.gh h2{font-size:clamp(24px,4.2vw,32px);font-weight:700}
+.gh .rule{font-size:14px;color:var(--mut);font-weight:700}
+.gh .sum{font-weight:800;color:var(--sea)}
+.intro{color:var(--mut);margin:-4px 0 12px;font-size:15px;max-width:60em}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.card{text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 14px 12px;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:44px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--sea)}
+.card:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.card[aria-pressed=true]{border-color:var(--sea);box-shadow:0 0 0 2px var(--sea) inset;background:linear-gradient(0deg,var(--sea2),var(--sea2))}
+.top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.nm{font-weight:800;font-size:17px;line-height:1.25}
+.ar{font-size:14px;color:var(--mut);font-weight:600}
+.tick{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:15px}
+.card[aria-pressed=true] .tick{background:var(--sea);border-color:var(--sea);color:#fff}
+.pr{font-family:"Baloo 2",sans-serif;font-size:24px;font-weight:700;line-height:1}
+.pr small{font-family:"Nunito Sans",sans-serif;font-size:13px;color:var(--mut);font-weight:600;margin-left:4px}
+.ds{font-size:14px;line-height:1.45}
+.warn{font-size:13.5px;color:var(--bad);font-weight:600}
+.src{font-size:13px;color:var(--mut)}
+.src a{font-weight:700}
+.tag{display:inline-block;font-size:12.5px;font-weight:800;border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.tag.ok{background:light-dark(#dff3e8,#173a2a);color:var(--good)}
+.tag.est{background:var(--sun2);color:light-dark(#a33a17,#ffb59a)}
+.free .pr{color:var(--good)}
+/* plan */
+.days{display:grid;gap:10px;margin-top:6px}
+.day{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.day b{font-family:"Baloo 2",sans-serif;font-size:18px;line-height:1.1;color:var(--sun)}
+.day b span{display:block;font-size:13px;color:var(--mut);font-family:"Nunito Sans",sans-serif;font-weight:700}
+.day p{margin:0;font-size:15px}
+/* summary */
+.sumbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:8px}
+.rows{display:grid;gap:4px}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.row span:last-child{font-weight:800;white-space:nowrap}
+.row.empty span:last-child{color:var(--mut);font-weight:600}
+.big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.big div{background:var(--sea2);border-radius:12px;padding:10px 12px}
+.big b{display:block;font-family:"Baloo 2",sans-serif;font-size:clamp(20px,4.5vw,28px);line-height:1.1}
+.big small{font-size:13px;color:var(--mut);font-weight:700}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{min-height:44px;padding:10px 16px;border-radius:12px;border:2px solid var(--sea);background:var(--sea);color:#fff;font-weight:800;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--sea)}
+.btn:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+#msg{font-size:14px;font-weight:700;color:var(--good);min-height:1.4em;margin-top:6px}
+footer{padding:22px 0 10px;font-size:13.5px;color:var(--mut)}
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -6px 24px rgba(0,0,0,.12)}
+.bar .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.bar .l{font-size:13px;color:var(--mut);font-weight:700}
+.bar .v{font-family:"Baloo 2",sans-serif;font-size:26px;font-weight:800;line-height:1}
+.bar .v small{font-family:"Nunito Sans",sans-serif;font-size:13px;color:var(--mut);font-weight:700}
+.meter{grid-column:1/-1;height:9px;border-radius:9px;background:var(--sea2);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--good);border-radius:9px;transition:width .3s}
+.meter.over i{background:var(--bad)}
+.st{font-weight:800;font-size:14px;text-align:right}
+.st.ok{color:var(--good)}.st.no{color:var(--bad)}
+.bar a{font-size:13px;font-weight:800}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Goa trip: 3 couples, ek car, ₹1 lakh per couple</h1>
+      <p>Jo stay, cafe, party aur activity pasand ho, us par tap karo. Neeche wali patti mein group ka total aur har couple ka kharcha turant dikhega.</p>
+      <div class="facts"><span>25 Dec – 3 Jan</span><span>6 log</span><span>South 4 raat</span><span>North 3 raat</span><span>Indore → Pune → Goa</span></div>
+    </div>
+    <svg viewBox="0 0 520 300" role="img" aria-label="Goa ka sunset: samundar, nariyal ke ped aur beach par car">
+      <circle cx="300" cy="170" r="70" fill="#ffd36b"/>
+      <circle cx="300" cy="170" r="92" fill="#ffd36b" opacity=".25"/>
+      <path d="M0 185 Q130 172 260 184 T520 182 V300 H0Z" fill="#0b6b73"/>
+      <path d="M0 198 Q140 190 260 200 T520 196" stroke="#ffd36b" stroke-width="3" fill="none" opacity=".7"/>
+      <path d="M40 214 Q160 206 280 214 T520 210" stroke="#7fd6cf" stroke-width="3" fill="none" opacity=".6"/>
+      <path d="M0 240 Q160 226 330 244 T520 236 V300 H0Z" fill="#f4c88f"/>
+      <g fill="#2a1630">
+        <path d="M92 250 Q88 180 104 118" stroke="#2a1630" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <path d="M104 118 Q70 100 40 120 Q74 108 102 122Z"/><path d="M104 118 Q140 92 176 110 Q138 104 106 122Z"/>
+        <path d="M104 118 Q92 80 64 70 Q96 88 102 120Z"/><path d="M104 118 Q128 82 154 78 Q124 94 106 120Z"/>
+        <path d="M104 118 Q78 128 66 158 Q86 132 104 122Z"/>
+        <path d="M456 252 Q462 196 444 150" stroke="#2a1630" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M444 150 Q414 136 388 152 Q416 142 442 154Z"/><path d="M444 150 Q476 130 506 146 Q474 140 446 154Z"/>
+        <path d="M444 150 Q436 118 412 110 Q438 126 442 152Z"/><path d="M444 150 Q462 120 486 116 Q460 130 446 152Z"/>
+      </g>
+      <g transform="translate(250 232)">
+        <rect x="0" y="0" width="118" height="30" rx="8" fill="#ffffff"/>
+        <path d="M18 0 L34 -22 H86 L104 0Z" fill="#ffffff"/>
+        <path d="M38 -18 H58 V-2 H28Z M64 -18 H84 L98 -2 H64Z" fill="#7fd6cf"/>
+        <rect x="6" y="-30" width="96" height="8" rx="3" fill="#ff6a3d"/>
+        <circle cx="26" cy="30" r="11" fill="#2a1630"/><circle cx="94" cy="30" r="11" fill="#2a1630"/>
+        <circle cx="26" cy="30" r="4" fill="#ccc"/><circle cx="94" cy="30" r="4" fill="#ccc"/>
+      </g>
+      <g fill="#fff" opacity=".85"><path d="M180 60 q8 -6 16 0 q8 -6 16 0" stroke="#fff" stroke-width="3" fill="none"/><path d="M220 40 q6 -5 12 0 q6 -5 12 0" stroke="#fff" stroke-width="3" fill="none"/></g>
+    </svg>
+  </div>
+</header>
+
+<nav class="jump" aria-label="Section par jao"><div class="wrap" id="jump"></div></nav>
+
+<main class="wrap">
+  <div class="note">
+    <b>Daam kahan se aaye:</b> stay ke daam humne <b>18 Dec 2026</b> ko Airbnb par 6 logon ke liye, saare charges milaakar dekhe the. Ye page Airbnb se abhi ka (live) daam khud nahi la sakta, isliye har stay par <b>“Airbnb par abhi ka daam”</b> link hai, wahan dates daalkar check kar lo. Hara tag = kisi site par dekha hua, narangi tag = andaza. Tumhare chune hue options isi browser mein yaad rehte hain, doosre phone par nahi.
+  </div>
+  <div id="groups"></div>
+
+  <section class="grp" id="plan">
+    <div class="gh"><h2>Din-ba-din plan</h2><span class="rule">doc wala plan</span></div>
+    <div class="days" id="days"></div>
+  </section>
+
+  <section class="grp" id="hisaab" style="border:0">
+    <div class="gh"><h2>Pura hisaab</h2><span class="rule" id="cnt"></span></div>
+    <div class="sumbox">
+      <div class="big">
+        <div><small>Group total (6 log)</small><b id="gT">₹0</b></div>
+        <div><small>Har couple</small><b id="gC">₹0</b></div>
+        <div><small>Har insaan</small><b id="gP">₹0</b></div>
+      </div>
+      <div class="rows" id="rows"></div>
+      <div class="btns">
+        <button class="btn" id="copy" type="button">Hisaab copy karo</button>
+        <button class="btn ghost" id="def" type="button">Suggested plan wapas lao</button>
+        <button class="btn ghost" id="clr" type="button">Sab hatao</button>
+      </div>
+      <div id="msg" role="status"></div>
+    </div>
+  </section>
+
+  <footer>
+    Kuch bhi book nahi hua hai. Daam booking ke waqt badal sakte hain, khaaskar New Year ke hafte mein.
+    Daam ke source: stays Airbnb (18 Dec), parties <a href="https://itsgoa.com/festivals/new-years-eve-in-goa-2026-parties">itsgoa</a>, cafes <a href="https://www.district.in/blog/instagrammable-cafes-in-goa">District</a>, Dudhsagar <a href="https://traveltriangle.com/goa-tourism/places-to-visit/dudhsagar-waterfall/entry-fees">TravelTriangle</a>, cruise <a href="https://www.trawell.in/goa/panjim/river-cruise-mandovi-river">Trawell</a>, Butterfly beach <a href="https://trip101.com/article/butterfly-beach-goa">Trip101</a>.
+  </footer>
+</main>
+
+<div class="bar" aria-live="polite">
+  <div class="wrap">
+    <div>
+      <div class="l">Har couple ka kharcha · budget ₹1,00,000</div>
+      <div class="v" id="bC">₹0 <small></small></div>
+    </div>
+    <div>
+      <div class="st" id="bS"></div>
+      <a href="#hisaab">Pura hisaab</a>
+    </div>
+    <div class="meter" id="bM"><i></i></div>
+  </div>
+</div>
+
+<script>
+{
+const AIR='https://www.airbnb.com/rooms/';
+const G=[
+ {id:'car',t:'Gaadi, diesel aur toll',one:1,intro:'Indore → Pune → Goa aur wapas, lagbhag 2,350 km. Goa ke andar ghoomna bhi isi mein hai.',items:[
+  {id:'suv',n:'Ek badi SUV (Innova/XUV700 jaisi)',p:27500,u:'6 log, poori trip',d:'Sab ek saath, kharcha aadha. 6 bag ke liye roof carrier ya chhota saaman rakho.',s:'est',sn:'andaza ₹25-30 hazaar'},
+  {id:'two',n:'Do car',p:55000,u:'poori trip',d:'Jagah zyada, par diesel-toll lagbhag dugna. Stay par do parking chahiye.',s:'est',sn:'andaza'}]},
+ {id:'pune',t:'Raste ka stay: Pune',intro:'Ek din mein 1,000 km ki drive bahut thaka degi, isliye Pune mein ek raat jaate aur ek raat aate. Hinjewadi/Wakad mein highway ke paas budget hotel, 3 room.',items:[
+  {id:'pune1',n:'25 Dec, jaate waqt',a:'Pune, highway ke paas',p:7500,u:'3 room, 1 raat',d:'Subah 5 baje Indore se niklo, shaam tak Pune.',s:'est',sn:'andaza, hotel check nahi kiya'},
+  {id:'pune2',n:'2 Jan, aate waqt',a:'Pune, highway ke paas',p:7500,u:'3 room, 1 raat',d:'Subah 6 baje Goa se niklo, shaam tak Pune.',s:'est',sn:'andaza, hotel check nahi kiya'}]},
+ {id:'south',t:'South Goa stay (26-30 Dec, 4 raat)',one:1,intro:'Ek chuno. Dabolim/Arossim airport wale ilaake mein hain: Palolem ~1.5 ghante, Panjim ~45 minute.',items:[
+  {id:'tan',n:'Tanishka’s PoolView 3BHK',a:'Dabolim',p:46900,u:'4 raat, sab charges',d:'3 bedroom, AC, kitchen, society ka pool aur games room. Bogmalo beach 10-20 minute. Free covered parking.',w:'Rating 4.2, sirf 5 review. Pool Monday ko band.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1758693355730742470'},
+  {id:'aro',n:'3 bedroom flat',a:'Arossim',p:28064,u:'4 raat, kitchen ₹1,000 mila ke',d:'Sabse sasta, 9 log tak. Beach 15 minute paidal. Free parking.',w:'Kisi room mein AC nahi, teesri manzil bina lift, naya hai (koi review nahi). ₹5,000 cash deposit (wapas milega).',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1840525119757618072'},
+  {id:'shi',n:'100 saal purana Portuguese ghar',a:'Shiroda',p:38700,u:'4 raat',d:'4 bedroom, jacuzzi, free cancellation. Photo ke liye bahut sundar.',w:'Beach se door, abhi koi review nahi.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1181790949736950106'},
+  {id:'vil',n:'South Goa villa, terrace wala',a:'South Goa',p:45400,u:'4 raat',d:'Terrace, free parking.',w:'Rating 3.5.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'22379788'}]},
+ {id:'north',t:'North Goa stay (30 Dec-2 Jan, 3 raat)',one:1,intro:'Ek chuno. New Year ki raatein mehngi hoti hain, fir bhi ye budget mein aate hain.',items:[
+  {id:'can',n:'3 bedroom duplex',a:'Candolim',p:49506,u:'3 raat, sab charges',d:'Har room mein king bed, AC aur apna bathroom. Private terrace se sunset. Rating 4.83 (63 review), superhost. Baga 10-15 minute.',w:'Raat 8 baje ke baad check-in par ₹500. Neeche ek aunty 2 kutton ke saath rehti hain.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'823619069770688654'},
+  {id:'cal',n:'3 bedroom flat',a:'Calangute',p:46500,u:'3 raat, sab charges',d:'Rating 4.88 (33), beach 10 minute paidal, inverter backup. 23 Dec se pehle cancel karo to kuch paise wapas.',w:'Ek room mein AC nahi. Raat 10 ke baad tez music nahi. Parking paise deke, bahar ke lot mein.',s:'ok',sn:'Airbnb, 18 Dec',l:AIR+'1262075950157732781'}]},
+ {id:'food',t:'Khana-peena (9 din, 6 log)',one:1,intro:'Roz ka normal khana: nashta, lunch, dinner, beach shack. Cafe neeche alag se judte hain, isliye zyada cafe chuno to yahan “Kam” rakho.',items:[
+  {id:'f7',n:'Kam',p:37800,u:'₹700 per insaan roz',d:'Ghar par nashta, ek time local thali, kabhi kabhi BBQ ghar par.',s:'est',sn:'andaza'},
+  {id:'f10',n:'Normal',p:54000,u:'₹1,000 per insaan roz',d:'Doc wala budget. Shack par dinner, beech beech mein achha khana.',s:'est',sn:'andaza'},
+  {id:'f15',n:'Maze se',p:81000,u:'₹1,500 per insaan roz',d:'Roz ek achhi jagah, drinks ke saath.',s:'est',sn:'andaza'}]},
+ {id:'cafe',t:'Instagram wale cafes',intro:'Jitne chaho chuno. Daam 6 logon ki ek visit ka hai (cost for two × 3).',items:[
+  {id:'moji',n:'Mojigao',a:'Assagao',p:2850,u:'1 visit',d:'Hariyali, lakdi ka interior, latakti lights. 31 Dec ka late brunch yahan.',s:'ok',sn:'District: ₹950 for two'},
+  {id:'neig',n:'Neighbors',a:'Assagao',p:8100,u:'1 visit',d:'Khuli baithak, rangeen kone.',s:'ok',sn:'District: ₹2,700 for two'},
+  {id:'baba',n:'Baba Au Rhum 2.0',a:'Vagator',p:10500,u:'1 visit',d:'Pool view, kaanch ki chhat wali entry.',s:'ok',sn:'District: ₹3,500 for two'},
+  {id:'artj',n:'Artjuna',a:'Anjuna',p:5400,u:'1 visit',d:'Boho art wala mahaul.',s:'ok',sn:'District: ₹1,800 for two'},
+  {id:'coti',n:'Cafe Cotinga',a:'Anjuna',p:5400,u:'1 visit',d:'Natural light, saada aur sundar.',s:'ok',sn:'District: ₹1,800 for two'},
+  {id:'hide',n:'Hideaway',a:'Vagator',p:3300,u:'1 visit',d:'Kam roshni, cafe-bar wali shaam.',s:'ok',sn:'District: ₹1,100 for two'},
+  {id:'alfr',n:'Cafe Al Fresco',a:'Panjim',p:2850,u:'1 visit',d:'Neela-safed theme, Fontainhas ke baad jao.',s:'ok',sn:'District: ₹950 for two'},
+  {id:'kanv',n:'Kanvas',a:'Palolem',p:3000,u:'1 visit',d:'Arty mahaul, Palolem wale din.',s:'est',sn:'andaza ~₹1,000 for two',w:'Purane article (2024) se, Google Maps par check karo ki khula hai.'},
+  {id:'mand',n:'Mandala',a:'Agonda',p:3000,u:'1 visit',d:'Saada, sasta, ghar jaisa khana.',s:'est',sn:'andaza ~₹1,000 for two',w:'Purane article (2024) se, khula hai ya nahi check karo.'},
+  {id:'monp',n:'Mon Petit Frere',a:'Colva',p:3000,u:'1 visit',d:'Chhoti bakery, subah ki coffee.',s:'est',sn:'andaza ~₹1,000 for two',w:'Purane article (2024) se, khula hai ya nahi check karo.'}]},
+ {id:'act',t:'Ghoomna aur activities',intro:'Paid wale 6 logon ke hisaab se jude hain. Free jagahein bhi tick kar sakte ho, total nahi badhega.',items:[
+  {id:'dudh',n:'Dudhsagar jharna, jeep safari',a:'Kulem se',p:3300,u:'6 log',d:'₹527 jeep + ₹20 entry per insaan. Aadha din. 28 Dec.',s:'ok',sn:'TravelTriangle, Nov 2026',w:'Camera le jao to ₹300 alag.'},
+  {id:'butt',n:'Butterfly beach, naav se',a:'Palolem se',p:9000,u:'6 log',d:'Chhupa hua chhota beach, naav par video bahut achha aata hai. 27 Dec.',s:'ok',sn:'Trip101: ~₹1,500 per insaan',w:'Daam fix nahi, naav wale se mol-bhaav karo.'},
+  {id:'crui',n:'Mandovi sunset cruise',a:'Panjim',p:1800,u:'6 log, 1 ghanta',d:'Shaam ~6 baje. 29 Dec.',s:'ok',sn:'Trawell: ₹300 per insaan',w:'Weekend par 1-2 ghante wait ho sakta hai.'},
+  {id:'scoo',n:'3 scooty, North Goa',a:'Candolim',p:6000,u:'3 din',d:'Parking ki tension nahi, car villa par khadi rahe. Sirf peeli-kaali number plate wali lo, helmet zaroori.',s:'est',sn:'andaza'},
+  {id:'cabo',n:'Cabo de Rama kila, sunset',a:'South',p:0,u:'free',d:'Oonchi chattan, neeche samundar. Sabse achhi photo sunset par.'},
+  {id:'pal',n:'Palolem beach',a:'South',p:0,u:'free',d:'Nariyal ke ped, rangeen jhopdiyan, subah ki walk.'},
+  {id:'cola',n:'Cola beach',a:'South',p:0,u:'free',d:'Samundar ke paas meethe paani ki neeli jheel, couple photo ke liye.'},
+  {id:'font',n:'Fontainhas ki rangeen galiyan',a:'Panjim',p:0,u:'free',d:'Reel ke liye best. Subah 8-10 baje bheed kam.'},
+  {id:'basi',n:'Basilica of Bom Jesus',a:'Old Goa',p:0,u:'free',d:'Purani imaarat, andar photo ke niyam wahin dekh lo.'},
+  {id:'chap',n:'Chapora kila',a:'North',p:0,u:'free',d:'“Dil Chahta Hai” wala kila, upar se Vagator beach.'},
+  {id:'agua',n:'Fort Aguada aur lighthouse',a:'Candolim ke paas',p:0,u:'free',d:'Candolim se 10 minute. 1 Jan ki dopahar.'},
+  {id:'vaga',n:'Vagator ki laal chattanein',a:'North',p:0,u:'free',d:'Sunset par, 1 Jan.'}]},
+ {id:'nye',t:'New Year party, 31 Dec',one:1,intro:'Ek party chuno. Daam 6 logon ka hai. Jahan site ne nahi bataya ki daam per insaan hai ya per couple, wahan per insaan maan ke joda hai (zyada wala).',items:[
+  {id:'hill',n:'Hilltop, Santa After Dark',a:'Vagator',p:7794,u:'₹1,299 × 6',d:'Sabse sasta, trance/techno vibe. Candolim se 25-30 minute.',s:'ok',sn:'itsgoa, 6 Dec'},
+  {id:'chpr',n:'Chapora Reloaded',a:'Chapora',p:6000,u:'couple ₹2,000 × 3',d:'Raat 8 se subah 6:30, psytrance, LED dancers.',s:'ok',sn:'itsgoa, 6 Dec',w:'Early bird daam hai, baad mein badh sakta hai.'},
+  {id:'tito',n:'Club Tito’s',a:'Baga',p:9000,u:'couple ₹3,000 × 3',d:'Classic Goa NYE, Bollywood DJ, kai stage. Cover charge mein khana-peena le sakte ho. Candolim se 10-15 minute.',s:'ok',sn:'itsgoa, 6 Dec'},
+  {id:'mamb',n:'Cafe Mambo',a:'Baga',p:9000,u:'couple ₹3,000 × 3',d:'Chuni hui drinks unlimited, 7 PM-3 AM.',s:'ok',sn:'itsgoa, 6 Dec'},
+  {id:'lpk',n:'LPK Waterfront, Chasing 2027',a:'Nerul',p:17994,u:'₹2,999 × 6',d:'Raat 8 se subah 6, unlimited drinks, buffet, aatishbaazi. Ek ticket mein sab.',s:'ok',sn:'itsgoa, 6 Dec',w:'Per insaan ya couple, site par nahi likha.'},
+  {id:'cru2',n:'Paradise dinner cruise',a:'Panjim',p:13800,u:'₹2,300 × 6',d:'Paani par aatishbaazi, buffet, 2 drinks. Kam hungama. 9:30 PM-12:30 AM.',s:'ok',sn:'itsgoa, 6 Dec'},
+  {id:'thal',n:'Anjunadeep Open Air, Thalassa',a:'Ashwem',p:19200,u:'₹3,200 × 6',d:'Sunset se naachna, Instagram wali setting. 21+.',s:'ok',sn:'itsgoa, 6 Dec'}]},
+ {id:'xtra',t:'Extra (chaho to)',intro:'Ye doc ke budget mein nahi the.',items:[
+  {id:'taxi',n:'31 Dec raat ki taxi',p:3000,u:'aana-jaana',d:'Us raat car mat chalao: jaam aur police checking. Taxi ya GoaMiles pehle se tay karo.',s:'est',sn:'andaza'},
+  {id:'home',n:'HOME Music Festival',a:'Vagator',p:23994,u:'₹3,999 × 6',d:'29 Dec Arijit Singh, 30 Dec Karan Aujla, 1-10 PM.',s:'ok',sn:'itsgoa, 6 Dec'}]}
+];
+const DEF=['suv','pune1','pune2','tan','can','f10','moji','alfr','hide','dudh','crui','scoo','cabo','pal','font','chap','agua','hill','taxi'];
+const DAYS=[
+ ['25 Dec','Shukr','Subah 5 baje Indore se. Dhule, Nashik hote hue shaam tak Pune (~570 km). Jaldi so jao.'],
+ ['26 Dec','Shani','Subah 5 baje Pune se, ghaat din mein paar karo. Dopahar 2-3 baje South Goa check-in. Shaam Bogmalo/Utorda beach sunset, shack par dinner.'],
+ ['27 Dec','Ravi','Palolem beach, naav se Butterfly beach. Shaam Cabo de Rama kile se sunset. Raat Agonda/Palolem mein dinner.'],
+ ['28 Dec','Som','Subah jaldi Dudhsagar (Kulem se jeep). Shaam aaram ya ghar par BBQ night.'],
+ ['29 Dec','Mangal','Old Goa ke church, fir Fontainhas ki galiyan aur Cafe Al Fresco. Shaam Mandovi sunset cruise.'],
+ ['30 Dec','Budh','North Goa shift (~1-1.5 ghanta). Shaam Chapora kila sunset, raat Baga/Tito’s lane mein ghoomna.'],
+ ['31 Dec','Guru','Dopahar tak aaram, Assagao cafe mein late brunch. Shaam 6 tak taiyaar, fir NYE party (taxi se).'],
+ ['1 Jan','Shukr','Der se utho. Fort Aguada, Sinquerim beach. Shaam Vagator sunset, aakhri dinner, packing.'],
+ ['2 Jan','Shani','Subah 6 baje Goa se, shaam tak Pune.'],
+ ['3 Jan','Ravi','Subah jaldi Pune se, shaam tak Indore.']];
+const BUDGET=100000;
+const KEY='goa-trip-picks-v1';
+const $=i=>document.getElementById(i);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sel=new Set(DEF);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...sel]))}catch(e){}};
+const card=(g,it)=>`<button type="button" class="card${it.p===0?' free':''}" data-g="${g.id}" data-i="${it.id}" aria-pressed="false">
+ <div class="top"><div><div class="nm">${esc(it.n)}</div>${it.a?`<div class="ar">${esc(it.a)}</div>`:''}</div><span class="tick" aria-hidden="true">✓</span></div>
+ <div class="pr">${it.p?inr(it.p):'Free'}<small>${esc(it.u||'')}</small></div>
+ <div class="ds">${esc(it.d||'')}</div>
+ ${it.w?`<div class="warn">${esc(it.w)}</div>`:''}
+ ${it.s?`<div class="src"><span class="tag ${it.s}">${it.s==='ok'?'dekha hua':'andaza'}</span>${esc(it.sn||'')}${it.l?` · <a href="${it.l}" target="_blank" rel="noopener">Airbnb par abhi ka daam</a>`:''}</div>`:''}
+</button>`;
+$('groups').innerHTML=G.map(g=>`<section class="grp" id="${g.id}">
+ <div class="gh"><h2>${esc(g.t)}</h2><span class="rule">${g.one?'Ek chuno (ya koi nahi)':'Jitne chaho'} · <span class="sum" id="s-${g.id}">₹0</span></span></div>
+ <p class="intro">${esc(g.intro)}</p>
+ <div class="cards">${g.items.map(it=>card(g,it)).join('')}</div></section>`).join('');
+const short={car:'Gaadi',pune:'Pune',south:'South stay',north:'North stay',food:'Khana',cafe:'Cafes',act:'Ghoomna',nye:'NYE party',xtra:'Extra'};
+$('jump').innerHTML=G.map(g=>`<a href="#${g.id}">${short[g.id]}</a>`).join('')+'<a href="#plan">Plan</a><a href="#hisaab">Hisaab</a>';
+$('days').innerHTML=DAYS.map(d=>`<div class="day"><b>${d[0]}<span>${d[1]}</span></b><p>${esc(d[2])}</p></div>`).join('');
+
+function draw(){
+ let tot=0,n=0;const lines=[];
+ for(const g of G){
+  let s=0;const names=[];
+  for(const it of g.items){const on=sel.has(it.id);if(on){s+=it.p;n++;names.push(it.n)}
+   const b=document.querySelector(`[data-i="${it.id}"]`);b.setAttribute('aria-pressed',on);b.querySelector('.tick').textContent=on?'✓':'';}
+  tot+=s;$('s-'+g.id).textContent=inr(s);
+  lines.push({t:g.t,s,names});
+ }
+ const pc=tot/3;
+ $('gT').textContent=inr(tot);$('gC').textContent=inr(pc);$('gP').textContent=inr(tot/6);
+ $('cnt').textContent=n+' cheezein chuni';
+ $('rows').innerHTML=lines.map(l=>`<div class="row${l.s||l.names.length?'':' empty'}"><span>${esc(l.t)}${l.names.length?`<br><small style="color:var(--mut)">${esc(l.names.join(', '))}</small>`:''}</span><span>${l.names.length?inr(l.s):'kuch nahi chuna'}</span></div>`).join('');
+ const v=$('bC');v.firstChild.nodeValue=inr(pc)+' ';v.querySelector('small').textContent='group '+inr(tot);
+ const left=BUDGET-pc,st=$('bS'),m=$('bM');
+ m.querySelector('i').style.width=Math.min(100,pc/BUDGET*100)+'%';
+ m.classList.toggle('over',left<0);
+ st.className='st '+(left>=0?'ok':'no');
+ st.textContent=left>=0?inr(left)+' bachat':inr(-left)+' zyada';
+ save();window.claude?.hot?.snapshot?.(()=>({sel:[...sel]}));
+}
+$('groups').addEventListener('click',e=>{
+ if(e.target.closest('a'))return;
+ const b=e.target.closest('.card');if(!b)return;
+ const g=G.find(x=>x.id===b.dataset.g),id=b.dataset.i;
+ if(sel.has(id))sel.delete(id);else{if(g.one)g.items.forEach(it=>sel.delete(it.id));sel.add(id)}
+ draw();
+});
+$('def').onclick=()=>{sel=new Set(DEF);draw();$('msg').textContent='Suggested plan wapas aa gaya.'};
+$('clr').onclick=()=>{sel=new Set();draw();$('msg').textContent='Sab hata diya.'};
+$('copy').onclick=()=>{
+ let tot=0;const out=['Goa trip 25 Dec-3 Jan, 6 log (3 couple)',''];
+ for(const g of G){const its=g.items.filter(it=>sel.has(it.id));if(!its.length)continue;
+  const s=its.reduce((a,it)=>a+it.p,0);tot+=s;out.push(g.t+': '+inr(s));its.forEach(it=>out.push('  - '+it.n+(it.a?' ('+it.a+')':'')+': '+(it.p?inr(it.p):'free')));}
+ out.push('','Group total: '+inr(tot),'Har couple: '+inr(tot/3)+' (budget ₹1,00,000)','Har insaan: '+inr(tot/6),'','Stay ke daam 18 Dec 2026 ko Airbnb par dekhe, baaki andaza. Kuch book nahi hua.');
+ const txt=out.join('\n');
+ navigator.clipboard.writeText(txt).then(()=>{$('msg').textContent='Copy ho gaya. WhatsApp group mein paste kar do.'}).catch(()=>{$('msg').textContent='Copy nahi hua, is browser ne rok diya.'});
+};
+const start=d=>{
+ let s=d&&Array.isArray(d.sel)?d.sel:null;
+ if(!s){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(r))s=r}catch(e){}}
+ if(s){const ok=new Set(G.flatMap(g=>g.items.map(i=>i.id)));sel=new Set(s.filter(x=>ok.has(x)))}
+ draw();
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
